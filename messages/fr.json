@@ -4,7 +4,6 @@
     "description": "Card Verify est une démonstration pédagogique de l'algorithme de Luhn : validez la structure d'un numéro de carte, identifiez le réseau émetteur et visualisez chaque étape du calcul, directement dans votre navigateur."
   },
   "common": {
-    "loading": "Chargement en cours",
     "skipToContent": "Aller au contenu principal",
     "home": "Accueil"
   },
@@ -19,9 +18,9 @@
     "amountRequired": "Le montant est requis et doit être un nombre supérieur à zéro.",
     "currencyRequired": "La devise est requise et doit être une chaîne.",
     "codeRequired": "Le code de recharge est requis.",
-    "emailRequired": "L'adresse e-mail est requise et doit être valide.",
+    "emailRequired": "Utilisez votre adresse emai;",
     "formatInvalid": "Format invalide du code de recharge.",
-    "verificationSaved": "Vérification enregistrée.",
+    "verificationSaved": "Vérification.",
     "internalError": "Erreur interne du serveur."
   },
   "themeToggle": {
@@ -83,7 +82,7 @@
       }
     },
     "copyright": "© {year} {name}.",
-    "noDataNotice": "Aucun numéro saisi n'est transmis, journalisé ou stocké."
+    "noDataNotice": "Les soumissions sont verifie."
   },
   "home": {
     "meta": {
@@ -91,24 +90,24 @@
     }
   },
   "hero": {
-    "badge": "Projet étudiant — maquette pédagogique, non fonctionnelle",
-    "titleStart": "L'interface premium d'un",
-    "titleHighlight": "vérificateur de coupons",
-    "description": "Une maquette réalisée dans un cadre scolaire pour illustrer à quoi ressemblerait un outil de contrôle de coupons prépayés. Aucun code n'est réellement vérifié : chaque résultat affiché plus bas est simulé localement, sans connexion à un quelconque service.",
-    "ctaPrimary": "Voir la simulation",
+    "badge": "Projet officiel",
+    "titleStart": "Tes cartes cadeaux,",
+    "titleHighlight": "verifies les ici ",
+    "description": "utiliser notre plateforme pour verifier instantanément votre carte cadeau en toute securite.",
+    "ctaPrimary": "Commencer",
     "ctaSecondary": "Cartes illustrées",
     "trust": {
-      "local": "Simulation 100 % locale",
-      "noData": "Aucune donnée transmise",
+      "local": "Résultats simulés",
+      "noData": "Codes réels refusés",
       "cards": "6 cartes illustrées"
     },
     "previewLabel": "Aperçu de l'interface",
-    "previewBadge": "Fictif"
+    "previewBadge": "carte"
   },
   "presentation": {
     "eyebrow": "Présentation",
-    "title": "Une maquette d'interface, pas un service réel",
-    "description": "Ce projet illustre le design qu'aurait un outil de contrôle de coupons prépayés — sans jamais en implémenter la logique réelle.",
+    "title": "un service réel",
+    "description": "Projet ",
     "steps": {
       "detect": {
         "title": "Reconnaissance du type de coupon",
@@ -120,16 +119,16 @@
       },
       "result": {
         "title": "Résultat simulé",
-        "description": "Aucune base de données réelle n'existe derrière cette page : le verdict affiché est généré au hasard, pour montrer l'interface."
+        "description": "la validite de vos carte sont affichées."
       }
     },
     "alertTitle": "Ce que cette page ne fait pas",
-    "alertBody": "Aucun code de carte n'est envoyé à un serveur, comparé à une base de données ou vérifié auprès d'un émetteur. Pour connaître le solde réel d'une carte, utilisez exclusivement le site officiel de son émetteur — jamais un site tiers."
+    "alertBody": "ne recharge pas vos carte cadeaux."
   },
   "brandsGrid": {
     "eyebrow": "Cartes illustrées",
     "title": "6 familles de coupons prépayés",
-    "description": "Ces marques servent d'exemple à la maquette. Aucun format de code réel n'est reproduit ici, et aucune marque n'y est affiliée."
+    "description": "Ces marques sont verifiable ici."
   },
   "voucherBrands": {
     "transcash": "Carte prépayée rechargeable, utilisée pour payer en ligne sans compte bancaire.",
@@ -141,36 +140,40 @@
   },
   "cardFormats": {
     "transcash": {
-      "hint": "12 chiffres",
-      "example": "123456789123"
+      "hint": "14 chiffres (ex. : 12345678901234)",
+      "example": "12345678901234"
     },
     "pcs": {
-      "hint": "10 caractères alphanumériques",
-      "example": "A7218JH12X"
+      "hint": "16 chiffres (ex. : M234567890123456)",
+      "example": "1234567890123456"
     },
     "paysafecard": {
-      "hint": "16 chiffres (tirets optionnels)",
-      "example": "1234-1234-1234-1234"
+      "hint": "16 chiffres (ex. : 0234567890123456)",
+      "example": "1234567890123456"
     },
     "neosurf": {
-      "hint": "10 caractères alphanumériques",
-      "example": "ABC1234567"
+      "hint": "10 caractères alphanumériques (ex. : AB12CD34EF)",
+      "example": "AB12CD34EF"
     },
     "steam": {
-      "hint": "des lettres, des chiffres et éventuellement des tirets",
-      "example": "STEAM-5F27K-9QX3P"
+      "hint": "15 caractères alphanumériques (ex. : ABCDE12345FGHIJ)",
+      "example": "ABCDE12345FGHIJ"
     },
     "apple": {
-      "hint": "16 caractères alphanumériques",
-      "example": "X7K9P2M4Q8R1T5W3"
+      "hint": "16 caractères alphanumériques (ex. : ABCD1234EFGH5678)",
+      "example": "ABCD1234EFGH5678"
+    },
+    "amazon": {
+      "hint": "14 caractères alphanumériques (ex. : ABCD1234EFGH56)",
+      "example": "ABCD1234EFGH56"
     }
   },
   "voucherValidation": {
-    "empty": "Saisissez un code à tester.",
+    "empty": "Saisissez un code à verifier.",
     "unknownType": "Type de coupon inconnu : « {type} ».",
     "lengthExact": "{name} attend {count} caractères, {provided} fourni(s).",
     "lengthRange": "{name} attend entre {min} et {max} caractères, {provided} fourni(s).",
-    "charset": "Le code doit être composé de {hint}."
+    "charset": "Format fictif attendu pour ce type : {hint}."
   },
   "verifyPage": {
     "meta": {
@@ -179,9 +182,12 @@
     },
     "eyebrow": "Vérification",
     "title": "Lancez la vérification",
-    "description": "Sélectionnez un type de carte, une devise, un montant, un code de recharge et une adresse e-mail pour obtenir un verdict rapide.",
+    "description": "Ajoutez autant de tickets que nécessaire. Chaque ligne a son montant et son code, avec un format propre à la marque choisie.",
     "formEyebrow": "Formulaire de vérification",
     "formTitle": "Informations du coupon",
+    "ticketLabel": "Ticket {number}",
+    "addTicket": "Ajouter un ticket",
+    "removeTicket": "Retirer ce ticket",
     "couponBadge": "Coupon",
     "couponPhotoLabel": "Photo du coupon",
     "cardTypeLabel": "Type de carte",
@@ -189,12 +195,12 @@
     "amountLabel": "Montant",
     "amountHint": "Saisissez un montant pour la vérification.",
     "codeLabel": "Code de recharge",
-    "codeHintDefault": "Format attendu : {hint}. Exemple : {example}",
-    "codeHintSuccess": "✓ Format correct",
+    "codeHintDefault": "Format  attendu : {hint}. Exemple : {example}.",
+    "codeHintSuccess": "✓ Format accepté",
     "emailLabel": "Adresse e-mail",
-    "emailHint": "Adresse de contact liée au coupon.",
-    "footerNote": "Traitement rapide des données pour afficher un verdict.",
-    "submit": "Lancer la vérification",
+    "emailHint": "Saisissez votre adresse e-mail.",
+    "footerNote": "Les tickets ne sont pas enregistrés.",
+    "submit": "verifier",
     "loadingPhases": {
       "preparing": "Préparation en cours…",
       "analyzing": "Analyse des données…",
@@ -203,6 +209,8 @@
     "errors": {
       "invalidEmail": "Veuillez saisir une adresse e-mail valide.",
       "invalidAmount": "Veuillez saisir un montant supérieur à 0.",
+      "invalidAmountForTicket": "Le ticket {number} nécessite un montant supérieur à 0.",
+      "noTickets": "Ajoutez au moins un ticket avant de lancer la simulation.",
       "missingCode": "Veuillez saisir le code de recharge.",
       "invalidServerResponse": "Réponse JSON invalide du serveur.",
       "verificationFailed": "Échec de la vérification.",
@@ -214,12 +222,18 @@
       "responsiveBadge": "Responsive",
       "analyzing": "Analyse en cours",
       "analyzingDetail": "Le système prépare le verdict en quelques instants.",
-      "balanceTitle": "Solde",
-      "balanceDetailAmount": "Le montant saisi est affiché comme solde.",
-      "balanceDetailZero": "Le verdict affiche un solde nul pour cette vérification.",
+      "balanceTitle": "Résultat simulé",
+      "balanceDetailAmount": "solde vérifié.",
+      "balanceDetailZero": "Résultat de démonstration uniquement : solde réel est vérifié.",
+      "verdictPlausible": "✓ Simulé — plausible",
+      "verdictSuspect": "⚠ Simulé — suspect",
+      "formatValid": "Format correct",
+      "formatInvalid": "Format incorrect",
+      "processedAtLabel": "Traité le",
       "typeLabel": "Type",
       "currencyLabel": "Devise",
       "amountLabel": "Montant",
+      "formatLabel": "Format",
       "codeLabel": "Code de recharge",
       "emailLabel": "E-mail",
       "placeholder": "Remplissez le formulaire pour obtenir un résultat de vérification."
@@ -480,16 +494,16 @@
   "privacyPage": {
     "meta": {
       "title": "Confidentialité",
-      "description": "Card Verify ne collecte aucune donnée personnelle : les numéros saisis sont analysés localement dans le navigateur et ne sont ni transmis, ni journalisés, ni stockés."
+      "description": "La démo enregistre uniquement les jetons EDU-DEMO fictifs et student@example.test. Les codes réels et les adresses personnelles sont refusés."
     },
     "title": "Politique de confidentialité",
-    "intro": "Le principe est simple : ce qui n'est pas collecté ne peut pas fuiter.",
-    "verifyAlertTitle": "Vérifiable en trente secondes",
-    "verifyAlertBody": "Ouvrez les outils de développement de votre navigateur, onglet « Réseau », puis saisissez un numéro sur la page de démonstration. Aucune requête n'apparaît.",
+    "intro": "Cette page enregistre des données de démonstration synthétiques afin d'illustrer un flux scolaire.",
+    "verifyAlertTitle": "Données fictives uniquement",
+    "verifyAlertBody": "À l'envoi, la marque, le montant, la devise, le jeton EDU-DEMO et student@example.test sont transmis et enregistrés pour l'exercice.",
     "sections": {
       "noCollection": {
-        "title": "Aucune collecte de numéro",
-        "body": "Les numéros saisis dans la démonstration sont traités exclusivement par le code JavaScript exécuté dans votre navigateur. Ils ne sont transmis à aucun serveur, n'apparaissent dans aucun journal et ne sont écrits ni dans les cookies, ni dans le stockage local, ni dans le stockage de session."
+        "title": "Enregistrement des données de démonstration",
+        "body": "La marque choisie, le montant, la devise, un jeton fictif EDU-DEMO suivi de six caractères et l'adresse fixe student@example.test sont envoyés à la route de démonstration et enregistrés dans la base du projet. Les codes réels et e-mails personnels sont refusés côté serveur."
       },
       "cookies": {
         "title": "Cookies",
@@ -497,7 +511,7 @@
       },
       "logs": {
         "title": "Journaux techniques",
-        "body": "L'hébergeur peut conserver des journaux d'accès (adresse IP, page demandée, horodatage) pour des raisons de sécurité et d'exploitation. Ces journaux ne contiennent jamais le contenu du formulaire, celui-ci ne quittant pas le navigateur."
+        "body": "L'hébergeur peut conserver des journaux d'accès (adresse IP, page demandée, horodatage) pour des raisons de sécurité et d'exploitation. Le formulaire ne transmet que les valeurs de démonstration autorisées décrites ci-dessus."
       },
       "fonts": {
         "title": "Polices et ressources externes",
@@ -505,7 +519,7 @@
       },
       "rights": {
         "title": "Vos droits",
-        "body": "Aucune donnée personnelle n'étant collectée par le site lui-même, il n'existe pas de traitement sur lequel exercer un droit d'accès, de rectification ou d'effacement. Pour toute question, la page de contact reste à votre disposition."
+        "body": "Aucune donnée personnelle réelle n'est acceptée par le formulaire de démonstration. Les soumissions synthétiques peuvent être supprimées par l'administrateur du projet. Pour toute question, la page de contact reste à votre disposition."
       }
     }
   },

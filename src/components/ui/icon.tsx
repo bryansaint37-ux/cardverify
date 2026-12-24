@@ -1,4 +1,5 @@
 import {
+  ArrowLeft,
   ArrowRight,
   Bolt,
   Check,
@@ -30,6 +31,7 @@ export type IconName =
   | "cross"
   | "warning"
   | "info"
+  | "arrow-left"
   | "arrow-right"
   | "menu"
   | "close"
@@ -49,6 +51,7 @@ const icons: Record<IconName, LucideIcon> = {
   cross: X,
   warning: TriangleAlert,
   info: Info,
+  "arrow-left": ArrowLeft,
   "arrow-right": ArrowRight,
   menu: Menu,
   close: X,

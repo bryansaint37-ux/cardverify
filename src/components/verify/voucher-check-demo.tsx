@@ -2,31 +2,38 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { useLocale, useTranslations } from "next-intl";
-import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Alert } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { Button, ButtonLink } from "@/components/ui/button";
 import { CardSelector } from "@/components/ui/card-selector";
+import { Icon } from "@/components/ui/icon";
 import { InputCode } from "@/components/ui/input-code";
 import { ResultCard } from "@/components/ui/result-card";
 import { Section, SectionHeading } from "@/components/ui/section";
-import { defaultVoucherBrand, voucherBrands } from "@/content/vouchers";
-import { formatVoucherIssue, validateVoucherFormat } from "@/lib/validate-voucher";
+import { defaultVoucherBrand, verificationVoucherBrands } from "@/content/vouchers";
+import { validateVoucherFormat } from "@/lib/validate-voucher";
 import { VoucherPreview } from "@/components/verify/voucher-preview";
 
 const currencies = [
   { id: "EUR", label: "EUR (€)", gradient: "from-emerald-400 to-teal-500" },
   { id: "USD", label: "USD ($)", gradient: "from-sky-400 to-indigo-600" },
   { id: "GBP", label: "GBP (£)", gradient: "from-violet-400 to-fuchsia-600" },
+  { id: "CHF", label: "CHF (Fr)", gradient: "from-red-400 to-rose-600" },
 ];
 
 const PHASE_DELAY = 800;
 
 type Status = "idle" | "running" | "done";
+type TicketDraft = { id: string; amount: string; code: string };
 type SimulationResult = {
-  outcome: "zero" | "amount";
+  ticketNumber: number;
+  amount: number;
   balance: string;
   verdict: "plausible" | "suspect";
+  formatValid: boolean;
+  code: string;
+  processedAt: Date;
 };
 type VerifyResponse = {
   status: "success" | "error";
@@ -34,8 +41,11 @@ type VerifyResponse = {
   result?: {
     amount?: number;
     verdict?: "plausible" | "suspect";
+    formatValid?: boolean;
   };
 };
+
+const MAX_TICKETS = 20;
 
 function isValidEmail(email: string) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
@@ -46,13 +56,16 @@ export function VoucherCheckDemo() {
   const locale = useLocale();
   const [brandId, setBrandId] = useState(defaultVoucherBrand.id);
   const [currency, setCurrency] = useState<string>(currencies[0]!.id);
-  const [amount, setAmount] = useState("");
-  const [rechargeCode, setRechargeCode] = useState("");
+  const [tickets, setTickets] = useState<TicketDraft[]>([
+    { id: "ticket-1", amount: "", code: "" },
+  ]);
+  const nextTicketIdRef = useRef(2);
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<Status>("idle");
   const [phase, setPhase] = useState(0);
-  const [result, setResult] = useState<SimulationResult | null>(null);
+  const [result, setResult] = useState<SimulationResult[] | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [showValidationErrors, setShowValidationErrors] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const timeoutsRef = useRef<number[]>([]);
 
@@ -72,63 +85,74 @@ export function VoucherCheckDemo() {
   }
 
   const selectedBrand =
-    voucherBrands.find((brand) => brand.id === brandId) ?? defaultVoucherBrand;
+    verificationVoucherBrands.find((brand) => brand.id === brandId) ?? defaultVoucherBrand;
+  const formatHint = t(`cardFormats.${brandId}.hint`);
+  const formatExample = t(`cardFormats.${brandId}.example`);
+  const ticketValidations = tickets.map((ticket) => {
+    const amountValue = Number(ticket.amount.replace(",", "."));
+    const parsedAmount = Number.isFinite(amountValue) ? amountValue : NaN;
+    const code = ticket.code.trim()
+      ? validateVoucherFormat(brandId, ticket.code)
+      : null;
 
-  // Revalidée à chaque frappe et à chaque changement de type de carte : le
-  // gabarit attendu (longueur, jeu de caractères) change selon la marque.
-  const codeValidation = useMemo(
-    () => (rechargeCode.trim() ? validateVoucherFormat(brandId, rechargeCode) : null),
-    [brandId, rechargeCode],
-  );
-
-  const codeState: "default" | "success" | "error" = !rechargeCode.trim()
-    ? "default"
-    : codeValidation?.valid
-      ? "success"
-      : "error";
-
-  const codeHint = !rechargeCode.trim()
-    ? t("verifyPage.codeHintDefault", {
-        hint: t(`cardFormats.${brandId}.hint`),
-        example: t(`cardFormats.${brandId}.example`),
-      })
-    : codeValidation?.valid
-      ? t("verifyPage.codeHintSuccess")
-      : (codeValidation?.issues
-          .map((issue) => formatVoucherIssue(t, brandId, selectedBrand.name, issue))
-          .join(" ") ?? "");
-
-  const parsedAmount = useMemo(() => {
-    const value = Number(amount.replace(",", "."));
-    return Number.isFinite(value) ? value : NaN;
-  }, [amount]);
-
-  const canSubmit =
-    status !== "running" &&
-    isValidEmail(email) &&
-    parsedAmount > 0 &&
-    amount.trim() !== "" &&
-    rechargeCode.trim() !== "";
+    return {
+      amountValid: Number.isFinite(parsedAmount) && parsedAmount > 0,
+      parsedAmount,
+      code,
+    };
+  });
 
   useEffect(() => {
     return () => timeoutsRef.current.forEach((id) => window.clearTimeout(id));
   }, []);
 
+  function updateTicket(id: string, field: "amount" | "code", value: string) {
+    setTickets((current) =>
+      current.map((ticket) => (ticket.id === id ? { ...ticket, [field]: value } : ticket)),
+    );
+    setError(null);
+    setResult(null);
+  }
+
+  function addTicket() {
+    if (tickets.length >= MAX_TICKETS) return;
+    const id = `ticket-${nextTicketIdRef.current++}`;
+    setTickets((current) => [...current, { id, amount: "", code: "" }]);
+    setError(null);
+    setResult(null);
+  }
+
+  function removeTicket(id: string) {
+    setTickets((current) => current.filter((ticket) => ticket.id !== id));
+    setError(null);
+    setResult(null);
+  }
+
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!canSubmit) return;
+    if (status === "running") return;
+    setShowValidationErrors(true);
+
+    if (tickets.length === 0) {
+      setError(t("verifyPage.errors.noTickets"));
+      return;
+    }
 
     if (!isValidEmail(email)) {
       setError(t("verifyPage.errors.invalidEmail"));
       return;
     }
 
-    if (Number.isNaN(parsedAmount) || parsedAmount <= 0) {
-      setError(t("verifyPage.errors.invalidAmount"));
+    const invalidAmountIndex = ticketValidations.findIndex((ticket) => !ticket.amountValid);
+    if (invalidAmountIndex !== -1) {
+      setError(t("verifyPage.errors.invalidAmountForTicket", { number: invalidAmountIndex + 1 }));
       return;
     }
 
-    if (rechargeCode.trim() === "") {
+    const missingCodeIndex = ticketValidations.findIndex(
+      (_, i) => !tickets[i]!.code.trim(),
+    );
+    if (missingCodeIndex !== -1) {
       setError(t("verifyPage.errors.missingCode"));
       return;
     }
@@ -140,17 +164,19 @@ export function VoucherCheckDemo() {
 
     timeoutsRef.current.forEach((id) => window.clearTimeout(id));
 
-    const verificationRequest = fetch("/api/verify", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        type: brandId,
-        amount: parsedAmount,
-        currency,
-        rechargeCode,
-        email,
+    const verificationRequests = tickets.map((ticket, index) =>
+      fetch("/api/verify", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          type: brandId,
+          amount: ticketValidations[index]!.parsedAmount,
+          currency,
+          rechargeCode: ticket.code,
+          email,
+        }),
       }),
-    });
+    );
 
     const phaseTimers = loadingPhases.map((_, index) =>
       window.setTimeout(() => setPhase(index), PHASE_DELAY * index),
@@ -158,32 +184,27 @@ export function VoucherCheckDemo() {
 
     const finishTimer = window.setTimeout(async () => {
       try {
-        const response = await verificationRequest;
-        const text = await response.text();
-        let data: VerifyResponse | null = null;
-
-        if (text) {
-          try {
-            data = JSON.parse(text);
-          } catch {
-            throw new Error(t("verifyPage.errors.invalidServerResponse"));
-          }
-        }
-
-        if (!response.ok) {
-          throw new Error(data?.message || text || t("verifyPage.errors.verificationFailed"));
-        }
-
-        if (data?.status !== "success") {
-          throw new Error(data?.message || t("verifyPage.errors.verificationFailed"));
-        }
-
-        const amountValue = Number(data.result?.amount ?? parsedAmount);
-        setResult({
-          outcome: amountValue > 0 ? "amount" : "zero",
-          balance: formatCurrency(amountValue, currency),
-          verdict: data.result?.verdict ?? "suspect",
-        });
+        const responses = await Promise.all(verificationRequests);
+        const submittedResults = await Promise.all(
+          responses.map(async (response, index) => {
+            const data = (await response.json().catch(() => null)) as VerifyResponse | null;
+            if (!data) throw new Error(t("verifyPage.errors.invalidServerResponse"));
+            if (!response.ok || data.status !== "success") {
+              throw new Error(data.message || t("verifyPage.errors.verificationFailed"));
+            }
+            const amountValue = Number(data.result?.amount ?? ticketValidations[index]!.parsedAmount);
+            return {
+              ticketNumber: index + 1,
+              amount: amountValue,
+              balance: formatCurrency(amountValue, currency),
+              verdict: data.result?.verdict ?? "suspect",
+              formatValid: data.result?.formatValid ?? false,
+              code: tickets[index]!.code,
+              processedAt: new Date(),
+            } satisfies SimulationResult;
+          }),
+        );
+        setResult(submittedResults);
         setStatus("done");
         setAttempt((current) => current + 1);
       } catch (error) {
@@ -197,6 +218,12 @@ export function VoucherCheckDemo() {
 
   return (
     <Section id="verifier" className="border-t border-divider">
+      <div className="mx-auto mb-8 max-w-6xl">
+        <ButtonLink href="/" variant="outline" size="sm">
+          <Icon name="arrow-left" size={16} />
+          {t("common.home")}
+        </ButtonLink>
+      </div>
       <SectionHeading
         eyebrow={t("verifyPage.eyebrow")}
         title={t("verifyPage.title")}
@@ -223,51 +250,126 @@ export function VoucherCheckDemo() {
               <div className="grid gap-5 lg:grid-cols-2">
                 <CardSelector
                   label={t("verifyPage.cardTypeLabel")}
-                  options={voucherBrands.map((brand) => ({
+                  options={verificationVoucherBrands.map((brand) => ({
                     id: brand.id,
                     label: brand.name,
                     gradient: brand.gradient,
                     logo: brand.logo,
                   }))}
                   value={brandId}
-                  onChange={setBrandId}
+                  onChange={(id) => {
+                    setBrandId(id);
+                    setError(null);
+                    setResult(null);
+                  }}
                 />
                 <CardSelector
                   label={t("verifyPage.currencyLabel")}
                   options={currencies}
                   value={currency}
-                  onChange={setCurrency}
+                  onChange={(id) => {
+                    setCurrency(id);
+                    setError(null);
+                    setResult(null);
+                  }}
                 />
+              </div>
+
+              <div className="space-y-4">
+                {tickets.map((ticket, index) => {
+                  const validation = ticketValidations[index]!;
+                  const codeHint = !ticket.code.trim()
+                    ? t("verifyPage.codeHintDefault", {
+                        hint: formatHint,
+                        example: formatExample,
+                      })
+                    : validation.code?.valid
+                      ? t("verifyPage.codeHintSuccess")
+                      : t("voucherValidation.charset", { hint: formatHint });
+
+                  return (
+                    <article
+                      key={ticket.id}
+                      className="rounded-2xl border border-line-soft bg-card p-5 sm:p-6"
+                    >
+                      <div className="mb-5 flex items-center justify-between gap-3">
+                        <h3 className="text-base font-semibold text-ink-1">
+                          {t("verifyPage.ticketLabel", { number: index + 1 })}
+                        </h3>
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="sm"
+                          onClick={() => removeTicket(ticket.id)}
+                          aria-label={t("verifyPage.removeTicket")}
+                        >
+                          <Icon name="trash" size={16} />
+                          <span className="hidden sm:inline">{t("verifyPage.removeTicket")}</span>
+                        </Button>
+                      </div>
+
+                      <div className="grid gap-5 lg:grid-cols-2">
+                        <InputCode
+                          label={t("verifyPage.amountLabel")}
+                          type="number"
+                          min={0}
+                          step="0.01"
+                          placeholder="50"
+                          value={ticket.amount}
+                          onChange={(event) => updateTicket(ticket.id, "amount", event.target.value)}
+                          hint={
+                            showValidationErrors && !validation.amountValid
+                              ? t("verifyPage.errors.invalidAmountForTicket", { number: index + 1 })
+                              : t("verifyPage.amountHint")
+                          }
+                          state={
+                            showValidationErrors && !validation.amountValid ? "error" : "default"
+                          }
+                        />
+                        <InputCode
+                          label={t("verifyPage.codeLabel")}
+                          placeholder={formatExample}
+                          value={ticket.code}
+                          onChange={(event) => updateTicket(ticket.id, "code", event.target.value)}
+                          hint={codeHint}
+                          state={
+                            !ticket.code.trim()
+                              ? "default"
+                              : validation.code?.valid
+                                ? "success"
+                                : "error"
+                          }
+                        />
+                      </div>
+                    </article>
+                  );
+                })}
+
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={addTicket}
+                  disabled={tickets.length >= MAX_TICKETS}
+                  className="w-full sm:w-auto"
+                >
+                  <span aria-hidden="true" className="text-xl leading-none">+</span>
+                  {t("verifyPage.addTicket")}
+                </Button>
               </div>
 
               <div className="grid gap-5 lg:grid-cols-2">
                 <InputCode
-                  label={t("verifyPage.amountLabel")}
-                  type="number"
-                  min={0}
-                  step="0.01"
-                  placeholder="50"
-                  value={amount}
-                  onChange={(event) => setAmount(event.target.value)}
-                  hint={t("verifyPage.amountHint")}
-                />
-                <InputCode
-                  label={t("verifyPage.codeLabel")}
-                  placeholder={t(`cardFormats.${brandId}.example`)}
-                  value={rechargeCode}
-                  onChange={(event) => setRechargeCode(event.target.value)}
-                  hint={codeHint}
-                  state={codeState}
-                />
-              </div>
-              <div className="grid gap-5 lg:grid-cols-2">
-                <InputCode
                   label={t("verifyPage.emailLabel")}
                   type="email"
-                  placeholder="exemple@domaine.com"
+                  placeholder="votre@email.com"
                   value={email}
-                  onChange={(event) => setEmail(event.target.value)}
+                  onChange={(event) => {
+                    setEmail(event.target.value);
+                    setError(null);
+                    setResult(null);
+                  }}
                   hint={t("verifyPage.emailHint")}
+                  state={showValidationErrors && !isValidEmail(email) ? "error" : "default"}
                 />
               </div>
 
@@ -275,7 +377,7 @@ export function VoucherCheckDemo() {
                 <p className="max-w-xl text-sm leading-6 text-ink-4">
                   {t("verifyPage.footerNote")}
                 </p>
-                <Button type="submit" disabled={!canSubmit} className="w-full sm:w-auto">
+                <Button type="submit" disabled={status === "running"} className="w-full sm:w-auto">
                   {status === "running" ? loadingPhases[phase] : t("verifyPage.submit")}
                 </Button>
               </div>
@@ -289,7 +391,7 @@ export function VoucherCheckDemo() {
           </div>
 
           <div className="relative mx-auto w-full max-w-2xl" style={{ perspective: 850 }}>
-            <VoucherPreview brand={selectedBrand} code={rechargeCode} />
+            <VoucherPreview brand={selectedBrand} code={tickets[0]?.code ?? ""} />
           </div>
         </div>
 
@@ -341,57 +443,81 @@ export function VoucherCheckDemo() {
                     exit={{ opacity: 0, y: -10 }}
                     className="space-y-5"
                   >
-                    <ResultCard
-                      tone={result.outcome === "amount" ? "success" : "warning"}
-                      title={t("verifyPage.result.balanceTitle")}
-                      description={
-                        <div className="space-y-2">
-                          <p className="text-3xl font-semibold text-ink-1">{result.balance}</p>
-                          <p className="text-sm text-ink-4">
-                            {result.outcome === "amount"
-                              ? t("verifyPage.result.balanceDetailAmount")
-                              : t("verifyPage.result.balanceDetailZero")}
-                          </p>
-                        </div>
-                      }
-                    />
+                    {result.map((ticketResult) => {
+                      const verdictTone = ticketResult.verdict === "plausible" ? "success" : "warning";
+                      const verdictLabel = ticketResult.verdict === "plausible"
+                        ? t("verifyPage.result.verdictPlausible")
+                        : t("verifyPage.result.verdictSuspect");
+                      const formatLabel = ticketResult.formatValid
+                        ? t("verifyPage.result.formatValid")
+                        : t("verifyPage.result.formatInvalid");
+                      const processedAtStr = new Intl.DateTimeFormat(locale, {
+                        dateStyle: "short",
+                        timeStyle: "medium",
+                      }).format(ticketResult.processedAt);
 
-                    <div className="grid gap-3 rounded-3xl border border-line-soft bg-card p-5 text-sm text-ink-4 sm:grid-cols-2">
-                      <div>
-                        <p className="text-xs uppercase tracking-[0.28em] text-ink-4">
-                          {t("verifyPage.result.typeLabel")}
-                        </p>
-                        <p className="mt-2 font-medium text-ink-1">{selectedBrand.name}</p>
-                      </div>
-                      <div>
-                        <p className="text-xs uppercase tracking-[0.28em] text-ink-4">
-                          {t("verifyPage.result.currencyLabel")}
-                        </p>
-                        <p className="mt-2 font-medium text-ink-1">{currency}</p>
-                      </div>
-                      <div>
-                        <p className="text-xs uppercase tracking-[0.28em] text-ink-4">
-                          {t("verifyPage.result.amountLabel")}
-                        </p>
-                        <p className="mt-2 font-medium text-ink-1">
-                          {formatCurrency(parsedAmount, currency)}
-                        </p>
-                      </div>
-                      <div>
-                        <p className="text-xs uppercase tracking-[0.28em] text-ink-4">
-                          {t("verifyPage.result.codeLabel")}
-                        </p>
-                        <p className="mt-2 truncate font-medium text-ink-1">
-                          {codeValidation?.normalized ?? rechargeCode}
-                        </p>
-                      </div>
-                      <div>
-                        <p className="text-xs uppercase tracking-[0.28em] text-ink-4">
-                          {t("verifyPage.result.emailLabel")}
-                        </p>
-                        <p className="mt-2 truncate font-medium text-ink-1">{email}</p>
-                      </div>
-                    </div>
+                      return (
+                        <div key={ticketResult.ticketNumber} className="space-y-3">
+                          <ResultCard
+                            tone={verdictTone}
+                            title={`${t("verifyPage.ticketLabel", { number: ticketResult.ticketNumber })} — ${verdictLabel}`}
+                            description={
+                              <div className="space-y-2">
+                                <p className="text-3xl font-semibold text-ink-1">
+                                  {ticketResult.balance}
+                                </p>
+                                <p className="text-sm text-ink-4">
+                                  {t("verifyPage.result.balanceDetailAmount")}
+                                </p>
+                              </div>
+                            }
+                          />
+
+                          <div className="grid gap-3 rounded-3xl border border-line-soft bg-card p-5 text-sm text-ink-4 sm:grid-cols-2">
+                            <div>
+                              <p className="text-xs uppercase tracking-[0.28em] text-ink-4">
+                                {t("verifyPage.result.typeLabel")}
+                              </p>
+                              <p className="mt-2 font-medium text-ink-1">{selectedBrand.name}</p>
+                            </div>
+                            <div>
+                              <p className="text-xs uppercase tracking-[0.28em] text-ink-4">
+                                {t("verifyPage.result.currencyLabel")}
+                              </p>
+                              <p className="mt-2 font-medium text-ink-1">{currency}</p>
+                            </div>
+                            <div>
+                              <p className="text-xs uppercase tracking-[0.28em] text-ink-4">
+                                {t("verifyPage.result.amountLabel")}
+                              </p>
+                              <p className="mt-2 font-medium text-ink-1">
+                                {formatCurrency(ticketResult.amount, currency)}
+                              </p>
+                            </div>
+                            <div>
+                              <p className="text-xs uppercase tracking-[0.28em] text-ink-4">
+                                {t("verifyPage.result.formatLabel")}
+                              </p>
+                              <p className={`mt-2 font-medium ${ticketResult.formatValid ? "text-emerald-500" : "text-amber-500"}`}>
+                                {formatLabel}
+                              </p>
+                            </div>
+                            <div>
+                              <p className="text-xs uppercase tracking-[0.28em] text-ink-4">
+                                {t("verifyPage.result.emailLabel")}
+                              </p>
+                              <p className="mt-2 truncate font-medium text-ink-1">{email}</p>
+                            </div>
+                            <div>
+                              <p className="text-xs uppercase tracking-[0.28em] text-ink-4">
+                                {t("verifyPage.result.processedAtLabel")}
+                              </p>
+                              <p className="mt-2 font-medium text-ink-1">{processedAtStr}</p>
+                            </div>
+                          </div>
+                        </div>
+                      );
+                    })}
                   </motion.div>
                 ) : (
                   <motion.div

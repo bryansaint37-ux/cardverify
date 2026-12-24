@@ -65,6 +65,14 @@ const apple: VoucherBrand = {
   glow: "hover:shadow-fuchsia-500/10",
 };
 
+const amazon: VoucherBrand = {
+  id: "amazon",
+  name: "Amazon Gift Card",
+  initials: "AM",
+  gradient: "from-amber-400 to-orange-600",
+  glow: "hover:shadow-amber-500/10",
+};
+
 export const voucherBrands: VoucherBrand[] = [
   transcash,
   pcs,
@@ -73,5 +81,8 @@ export const voucherBrands: VoucherBrand[] = [
   steam,
   apple,
 ];
+
+/** Additional choices used only by the verifier, not by homepage/dashboard charts. */
+export const verificationVoucherBrands: VoucherBrand[] = [...voucherBrands, amazon];
 
 export const defaultVoucherBrand: VoucherBrand = transcash;

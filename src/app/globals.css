@@ -21,13 +21,13 @@
 :root {
   color-scheme: dark;
 
-  --surface-app: #020617;
-  --surface-card: rgba(15, 23, 42, 0.4);
-  --surface-card-hover: rgba(15, 23, 42, 0.75);
-  --surface-input: rgba(15, 23, 42, 0.6);
-  --surface-chip: rgba(30, 41, 59, 0.6);
-  --surface-solid: #1e293b;
-  --surface-header: rgba(2, 6, 23, 0.75);
+  --surface-app: #080b11;
+  --surface-card: rgba(18, 24, 35, 0.72);
+  --surface-card-hover: rgba(24, 32, 45, 0.92);
+  --surface-input: rgba(13, 19, 29, 0.84);
+  --surface-chip: rgba(37, 48, 62, 0.72);
+  --surface-solid: #202b39;
+  --surface-header: rgba(8, 11, 17, 0.82);
 
   --line: rgba(148, 163, 184, 0.16);
   --line-soft: rgba(148, 163, 184, 0.3);
@@ -38,10 +38,10 @@
   --ink-3: #94a3b8;
   --ink-4: #64748b;
 
-  --accent: #38bdf8;
-  --accent-ink: #020617;
-  --glow-accent: rgba(56, 189, 248, 0.35);
-  --glow-violet: rgba(139, 92, 246, 0.28);
+  --accent: #ff6b1a;
+  --accent-ink: #17100b;
+  --glow-accent: rgba(255, 107, 26, 0.35);
+  --glow-violet: rgba(34, 211, 238, 0.2);
 
   --status-success-text: #6ee7b7;
   --status-success-bg: rgba(16, 185, 129, 0.1);
@@ -75,7 +75,7 @@
 [data-theme="light"] {
   color-scheme: light;
 
-  --surface-app: #f8fafc;
+  --surface-app: #f5f7fa;
   --surface-card: rgba(255, 255, 255, 0.6);
   --surface-card-hover: rgba(255, 255, 255, 0.92);
   --surface-input: rgba(255, 255, 255, 0.8);
@@ -92,10 +92,10 @@
   --ink-3: #64748b;
   --ink-4: #94a3b8;
 
-  --accent: #0284c7;
-  --accent-ink: #f8fafc;
-  --glow-accent: rgba(2, 132, 199, 0.2);
-  --glow-violet: rgba(124, 58, 237, 0.16);
+  --accent: #ea580c;
+  --accent-ink: #fff7ed;
+  --glow-accent: rgba(234, 88, 12, 0.2);
+  --glow-violet: rgba(8, 145, 178, 0.14);
 
   --status-success-text: #047857;
   --status-success-bg: rgba(5, 150, 105, 0.08);

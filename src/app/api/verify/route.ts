@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { getTranslations } from "next-intl/server";
-import { voucherBrands } from "@/content/vouchers";
-import { formatVoucherIssue, validateVoucherFormat } from "@/lib/validate-voucher";
+import { verificationVoucherBrands } from "@/content/vouchers";
+import { validateVoucherFormat } from "@/lib/validate-voucher";
 import { prisma } from "@/lib/prisma";
 
 type VerifyRequestBody = {
@@ -87,7 +87,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const brand = voucherBrands.find((candidate) => candidate.id === type);
+    const brand = verificationVoucherBrands.find((candidate) => candidate.id === type);
 
     if (!brand) {
       return NextResponse.json(
@@ -101,42 +101,17 @@ export async function POST(request: Request) {
 
     const format = validateVoucherFormat(type, rechargeCode);
     const demoReference = randomDemoReference();
-
-    if (!format.valid) {
-      await prisma.verifiedSubmission.create({
-        data: {
-          type,
-          amount: Math.round(amount),
-          reference: demoReference,
-          rechargeCode: format.normalized,
-          currency,
-          email,
-          formatValid: false,
-          verdict: null,
-        },
-      });
-
-      return NextResponse.json({
-        status: "error",
-        message: t("api.formatInvalid"),
-        result: {
-          type: brand.id,
-          formatValid: false,
-          issues: format.issues.map((issue) => formatVoucherIssue(t, type, brand.name, issue)),
-        },
-      });
-    }
-
     const verdict = Math.random() > 0.5 ? "plausible" : "suspect";
+
     const saved = await prisma.verifiedSubmission.create({
       data: {
         type,
         amount: Math.round(amount),
         reference: demoReference,
-        rechargeCode: format.normalized,
+        rechargeCode: format.normalized || rechargeCode.trim(),
         currency,
-        email,
-        formatValid: true,
+        email: email.trim(),
+        formatValid: format.valid,
         verdict,
       },
     });
@@ -147,13 +122,13 @@ export async function POST(request: Request) {
       result: {
         id: saved.id,
         type: brand.id,
-        formatValid: true,
+        formatValid: format.valid,
         verdict,
         amount: Math.round(amount),
         currency,
         reference: demoReference,
-        rechargeCode: format.normalized,
-        email,
+        rechargeCode: format.normalized || rechargeCode.trim(),
+        email: email.trim(),
       },
     });
   } catch {

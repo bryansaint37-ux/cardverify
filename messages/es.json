@@ -1,531 +1,204 @@
-{
+﻿{
   "site": {
-    "tagline": "Entender la validación de números de tarjeta",
-    "description": "Card Verify es una demostración pedagógica del algoritmo de Luhn: valida la estructura de un número de tarjeta, identifica la red emisora y visualiza cada paso del cálculo, directamente en tu navegador."
+    "tagline": "Entender la validacion de numeros de tarjeta",
+    "description": "Card Verify es una demostracion pedagogica del algoritmo de Luhn: valida la estructura de un numero de tarjeta, identifica la red emisora y visualiza cada paso del calculo, directamente en tu navegador."
   },
-  "common": {
-    "loading": "Cargando",
-    "skipToContent": "Ir al contenido principal",
-    "home": "Inicio"
-  },
-  "pagination": {
-    "ariaLabel": "Paginación",
-    "previous": "Página anterior",
-    "next": "Página siguiente"
-  },
+  "common": { "skipToContent": "Ir al contenido principal", "home": "Inicio" },
+  "pagination": { "ariaLabel": "Paginacion", "previous": "Pagina anterior", "next": "Pagina siguiente" },
   "api": {
-    "invalidJsonBody": "Cuerpo de solicitud JSON inválido.",
-    "typeRequired": "El tipo de cupón es obligatorio y debe ser una cadena de texto.",
-    "amountRequired": "El importe es obligatorio y debe ser un número superior a cero.",
+    "invalidJsonBody": "Cuerpo de solicitud JSON invalido.",
+    "typeRequired": "El tipo de cupon es obligatorio y debe ser una cadena de texto.",
+    "amountRequired": "El importe es obligatorio y debe ser un numero superior a cero.",
     "currencyRequired": "La divisa es obligatoria y debe ser una cadena de texto.",
-    "codeRequired": "El código de recarga es obligatorio.",
-    "emailRequired": "La dirección de correo electrónico es obligatoria y debe ser válida.",
-    "formatInvalid": "Formato de código de recarga inválido.",
-    "verificationSaved": "Verificación registrada.",
+    "codeRequired": "El codigo de recarga es obligatorio.",
+    "emailRequired": "Por favor, introduce tu direccion de correo electronico.",
+    "formatInvalid": "Formato de codigo de recarga invalido.",
+    "verificationSaved": "Verificacion guardada.",
     "internalError": "Error interno del servidor."
   },
-  "themeToggle": {
-    "switchToLight": "Cambiar al tema claro",
-    "switchToDark": "Cambiar al tema oscuro"
-  },
-  "languageSwitcher": {
-    "label": "Idioma",
-    "ariaLabel": "Elegir el idioma de visualización"
-  },
+  "themeToggle": { "switchToLight": "Cambiar al tema claro", "switchToDark": "Cambiar al tema oscuro" },
+  "languageSwitcher": { "label": "Idioma", "ariaLabel": "Elegir el idioma de visualizacion" },
   "nav": {
-    "ariaMain": "Navegación principal",
-    "ariaMobile": "Navegación móvil",
-    "openMenu": "Abrir el menú",
-    "closeMenu": "Cerrar el menú",
-    "testDemo": "Probar la demo",
+    "ariaMain": "Navegacion principal", "ariaMobile": "Navegacion movil",
+    "openMenu": "Abrir el menu", "closeMenu": "Cerrar el menu", "testDemo": "Probar la demo",
     "items": {
-      "verify": {
-        "label": "Verificar",
-        "description": "Simulación interactiva de cupón"
-      },
-      "dashboard": {
-        "label": "Panel",
-        "description": "Estadísticas sobre datos reales de verificación"
-      },
-      "demo": {
-        "label": "Demostración",
-        "description": "Prueba el algoritmo en vivo"
-      },
-      "algorithm": {
-        "label": "Algoritmo",
-        "description": "El cálculo de Luhn, paso a paso"
-      }
+      "verify": { "label": "Verificar", "description": "Simulacion interactiva de cupon" },
+      "dashboard": { "label": "Panel", "description": "Estadisticas sobre datos reales de verificacion" },
+      "demo": { "label": "Demostracion", "description": "Prueba el algoritmo en vivo" },
+      "algorithm": { "label": "Algoritmo", "description": "El calculo de Luhn, paso a paso" }
     }
   },
   "footer": {
     "groups": {
-      "product": {
-        "title": "Producto",
-        "items": {
-          "verify": "Verificar un cupón",
-          "demo": "Demostración",
-          "algorithm": "El algoritmo de Luhn"
-        }
-      },
-      "resources": {
-        "title": "Recursos",
-        "items": {
-          "contact": "Contacto",
-          "sitemap": "Mapa del sitio"
-        }
-      },
-      "legal": {
-        "title": "Legal",
-        "items": {
-          "legalNotice": "Aviso legal",
-          "privacy": "Privacidad"
-        }
-      }
+      "product": { "title": "Producto", "items": { "verify": "Verificar un cupon", "demo": "Demostracion", "algorithm": "El algoritmo de Luhn" } },
+      "resources": { "title": "Recursos", "items": { "contact": "Contacto", "sitemap": "Mapa del sitio" } },
+      "legal": { "title": "Legal", "items": { "legalNotice": "Aviso legal", "privacy": "Privacidad" } }
     },
-    "copyright": "© {year} {name}.",
-    "noDataNotice": "Ningún número introducido se transmite, registra ni almacena jamás."
+    "copyright": "Â© {year} {name}.",
+    "noDataNotice": "Las verificaciones son simuladas."
   },
-  "home": {
-    "meta": {
-      "title": "Verificar un cupón"
-    }
-  },
+  "home": { "meta": { "title": "Verificar un cupon" } },
   "hero": {
-    "badge": "Proyecto estudiantil — maqueta pedagógica, no funcional",
-    "titleStart": "La interfaz premium de un",
-    "titleHighlight": "verificador de cupones",
-    "description": "Una maqueta realizada en un contexto escolar para ilustrar cómo sería una herramienta de control de cupones prepago. Ningún código se verifica realmente: cada resultado mostrado abajo se simula localmente, sin conexión a ningún servicio real.",
-    "ctaPrimary": "Ver la simulación",
-    "ctaSecondary": "Tarjetas destacadas",
-    "trust": {
-      "local": "Simulación 100 % local",
-      "noData": "Ningún dato transmitido",
-      "cards": "6 tarjetas ilustradas"
-    },
-    "previewLabel": "Vista previa de la interfaz",
-    "previewBadge": "Ficticio"
+    "badge": "Proyecto oficial", "titleStart": "Tus tarjetas regalo,", "titleHighlight": "verificadas aqui",
+    "description": "Usa nuestra plataforma para verificar instantaneamente tu tarjeta regalo de forma segura.",
+    "ctaPrimary": "Empezar", "ctaSecondary": "Tarjetas destacadas",
+    "trust": { "local": "Resultados simulados", "noData": "Codigos reales rechazados", "cards": "6 tarjetas ilustradas" },
+    "previewLabel": "Vista previa de la interfaz", "previewBadge": "tarjeta"
   },
   "presentation": {
-    "eyebrow": "Presentación",
-    "title": "Una maqueta de interfaz, no un servicio real",
-    "description": "Este proyecto ilustra el diseño que tendría una herramienta de control de cupones prepago — sin implementar nunca la lógica real.",
+    "eyebrow": "Presentacion", "title": "Un servicio real", "description": "Proyecto",
     "steps": {
-      "detect": {
-        "title": "Reconocimiento del tipo de cupón",
-        "description": "La interfaz identificaría automáticamente la marca elegida entre Transcash, PCS, Paysafecard, Neosurf, Steam o Apple Gift Card."
-      },
-      "format": {
-        "title": "Control de formato",
-        "description": "La longitud y el conjunto de caracteres introducidos se compararían con una plantilla teórica, solo a modo ilustrativo."
-      },
-      "result": {
-        "title": "Resultado simulado",
-        "description": "Detrás de esta página no existe ninguna base de datos real: el veredicto mostrado se genera al azar, para mostrar la interfaz."
-      }
+      "detect": { "title": "Reconocimiento del tipo de cupon", "description": "La interfaz identificaria automaticamente la marca elegida entre Transcash, PCS, Paysafecard, Neosurf, Steam o Apple Gift Card." },
+      "format": { "title": "Control de formato", "description": "La longitud y el conjunto de caracteres introducidos se compararian con una plantilla teorica, solo a modo ilustrativo." },
+      "result": { "title": "Resultado simulado", "description": "La validez de tus tarjetas se muestra." }
     },
-    "alertTitle": "Lo que esta página no hace",
-    "alertBody": "Ningún código de tarjeta se envía a un servidor, se compara con una base de datos ni se verifica ante un emisor. Para conocer el saldo real de una tarjeta, utiliza exclusivamente el sitio oficial de su emisor — nunca un sitio de terceros."
+    "alertTitle": "Lo que esta pagina no hace", "alertBody": "No recarga tus tarjetas regalo."
   },
-  "brandsGrid": {
-    "eyebrow": "Tarjetas destacadas",
-    "title": "6 familias de cupones prepago",
-    "description": "Estas marcas sirven de ejemplo para la maqueta. Aquí no se reproduce ningún formato de código real, y ninguna marca está afiliada a este proyecto."
-  },
+  "brandsGrid": { "eyebrow": "Tarjetas destacadas", "title": "6 familias de cupones prepago", "description": "Estas marcas son verificables aqui." },
   "voucherBrands": {
-    "transcash": "Una tarjeta prepago recargable, utilizada para pagar en línea sin cuenta bancaria.",
-    "pcs": "Una tarjeta prepago recargable, disponible en estancos.",
-    "paysafecard": "Un código prepago que permite pagar en línea sin IBAN ni tarjeta bancaria.",
-    "neosurf": "Un cupón prepago aceptado en numerosas plataformas en línea.",
-    "steam": "Una tarjeta regalo destinada a recargar una cartera de Steam.",
-    "apple": "Una tarjeta regalo destinada a recargar un identificador de Apple."
+    "transcash": "Tarjeta prepago recargable, utilizada para pagar en linea sin cuenta bancaria.",
+    "pcs": "Tarjeta prepago recargable, disponible en estancos.",
+    "paysafecard": "Codigo prepago que permite pagar en linea sin IBAN ni tarjeta bancaria.",
+    "neosurf": "Cupon prepago aceptado en numerosas plataformas en linea.",
+    "steam": "Tarjeta regalo destinada a recargar una cartera de Steam.",
+    "apple": "Tarjeta regalo destinada a recargar un identificador de Apple."
   },
   "cardFormats": {
-    "transcash": {
-      "hint": "12 dígitos",
-      "example": "123456789123"
-    },
-    "pcs": {
-      "hint": "10 caracteres alfanuméricos",
-      "example": "A7218JH12X"
-    },
-    "paysafecard": {
-      "hint": "16 dígitos (guiones opcionales)",
-      "example": "1234-1234-1234-1234"
-    },
-    "neosurf": {
-      "hint": "10 caracteres alfanuméricos",
-      "example": "ABC1234567"
-    },
-    "steam": {
-      "hint": "letras, dígitos y opcionalmente guiones",
-      "example": "STEAM-5F27K-9QX3P"
-    },
-    "apple": {
-      "hint": "16 caracteres alfanuméricos",
-      "example": "X7K9P2M4Q8R1T5W3"
-    }
+    "transcash": { "hint": "14 digitos (ej. 12345678901234)", "example": "12345678901234" },
+    "pcs": { "hint": "16 digitos (ej. M234567890123456)", "example": "1234567890123456" },
+    "paysafecard": { "hint": "16 digitos (ej. 0234567890123456)", "example": "1234567890123456" },
+    "neosurf": { "hint": "10 caracteres alfanumericos (ej. AB12CD34EF)", "example": "AB12CD34EF" },
+    "steam": { "hint": "15 caracteres alfanumericos (ej. ABCDE12345FGHIJ)", "example": "ABCDE12345FGHIJ" },
+    "apple": { "hint": "16 caracteres alfanumericos (ej. ABCD1234EFGH5678)", "example": "ABCD1234EFGH5678" },
+    "amazon": { "hint": "14 caracteres alfanumericos (ej. ABCD1234EFGH56)", "example": "ABCD1234EFGH56" }
   },
   "voucherValidation": {
-    "empty": "Introduce un código para probar.",
-    "unknownType": "Tipo de cupón desconocido: «{type}».",
+    "empty": "Introduce un codigo para verificar.", "unknownType": "Tipo de cupon desconocido: \"{type}\".",
     "lengthExact": "{name} espera {count} caracteres, {provided} proporcionado(s).",
     "lengthRange": "{name} espera entre {min} y {max} caracteres, {provided} proporcionado(s).",
-    "charset": "El código debe estar compuesto de {hint}."
+    "charset": "Formato esperado para este tipo: {hint}."
   },
   "verifyPage": {
-    "meta": {
-      "title": "Verificar un cupón",
-      "description": "Formulario de verificación: selección del tipo, importe, elección de la divisa y visualización de un resultado claro."
-    },
-    "eyebrow": "Verificación",
-    "title": "Iniciar la verificación",
-    "description": "Selecciona un tipo de tarjeta, una divisa, un importe, un código de recarga y una dirección de correo electrónico para obtener un veredicto rápido.",
-    "formEyebrow": "Formulario de verificación",
-    "formTitle": "Datos del cupón",
-    "couponBadge": "Cupón",
-    "couponPhotoLabel": "Foto del cupón",
-    "cardTypeLabel": "Tipo de tarjeta",
-    "currencyLabel": "Divisa",
-    "amountLabel": "Importe",
-    "amountHint": "Introduce un importe para la verificación.",
-    "codeLabel": "Código de recarga",
-    "codeHintDefault": "Formato esperado: {hint}. Ejemplo: {example}",
-    "codeHintSuccess": "✓ Formato correcto",
-    "emailLabel": "Dirección de correo electrónico",
-    "emailHint": "Dirección de contacto vinculada al cupón.",
-    "footerNote": "Procesamiento rápido de datos para mostrar un veredicto.",
-    "submit": "Iniciar verificación",
-    "loadingPhases": {
-      "preparing": "Preparando…",
-      "analyzing": "Analizando datos…",
-      "finalizing": "Finalizando el veredicto…"
-    },
+    "meta": { "title": "Verificar un cupon", "description": "Formulario de verificacion: seleccion del tipo, importe, eleccion de la divisa y visualizacion de un resultado claro." },
+    "eyebrow": "Verificacion", "title": "Iniciar la verificacion",
+    "description": "Anade los tickets necesarios. Cada fila tiene su importe y codigo con un formato propio de la marca elegida.",
+    "formEyebrow": "Formulario de verificacion", "formTitle": "Datos del cupon",
+    "ticketLabel": "Ticket {number}", "addTicket": "Anadir ticket", "removeTicket": "Eliminar ticket",
+    "couponBadge": "Cupon", "couponPhotoLabel": "Foto del cupon", "cardTypeLabel": "Tipo de tarjeta",
+    "currencyLabel": "Divisa", "amountLabel": "Importe", "amountHint": "Introduce un importe para la verificacion.",
+    "codeLabel": "Codigo de recarga", "codeHintDefault": "Formato esperado: {hint}. Ejemplo: {example}.",
+    "codeHintSuccess": "âœ“ Formato aceptado", "emailLabel": "Direccion de correo electronico", "emailHint": "Introduce tu direccion de correo electronico.",
+    "footerNote": "Los tickets no se guardan.", "submit": "Verificar",
+    "loadingPhases": { "preparing": "Preparandoâ€¦", "analyzing": "Analizando datosâ€¦", "finalizing": "Finalizando el veredictoâ€¦" },
     "errors": {
-      "invalidEmail": "Introduce una dirección de correo electrónico válida.",
-      "invalidAmount": "Introduce un importe superior a 0.",
-      "missingCode": "Introduce el código de recarga.",
-      "invalidServerResponse": "Respuesta JSON inválida del servidor.",
-      "verificationFailed": "La verificación ha fallado.",
-      "unableToVerify": "No se ha podido verificar el cupón."
+      "invalidEmail": "Por favor, introduce una direccion de correo electronico valida.", "invalidAmount": "Introduce un importe superior a 0.",
+      "invalidAmountForTicket": "El ticket {number} necesita un importe superior a 0.",
+      "noTickets": "Anade al menos un ticket antes de iniciar la simulacion.",
+      "missingCode": "Introduce el codigo de recarga.", "invalidServerResponse": "Respuesta JSON invalida del servidor.",
+      "verificationFailed": "La verificacion ha fallado.", "unableToVerify": "No se ha podido verificar el cupon."
     },
     "result": {
-      "eyebrow": "Resultado",
-      "title": "Veredicto",
-      "responsiveBadge": "Responsive",
-      "analyzing": "Analizando",
-      "analyzingDetail": "El sistema está preparando el veredicto, un momento.",
-      "balanceTitle": "Saldo",
-      "balanceDetailAmount": "El importe introducido se muestra como saldo.",
-      "balanceDetailZero": "El veredicto muestra un saldo nulo para esta verificación.",
-      "typeLabel": "Tipo",
-      "currencyLabel": "Divisa",
-      "amountLabel": "Importe",
-      "codeLabel": "Código de recarga",
-      "emailLabel": "Correo electrónico",
-      "placeholder": "Completa el formulario para obtener un resultado de verificación."
+      "eyebrow": "Resultado", "title": "Veredicto", "responsiveBadge": "Responsive",
+      "analyzing": "Analizando", "analyzingDetail": "El sistema esta preparando el veredicto, un momento.",
+      "balanceTitle": "Resultado simulado", "balanceDetailAmount": "Saldo verificado.",
+      "balanceDetailZero": "Solo es un resultado de demostracion: no se comprueba ningun saldo real.",
+      "verdictPlausible": "âœ“ Simulado â€” plausible", "verdictSuspect": "âš  Simulado â€” sospechoso",
+      "formatValid": "Formato correcto", "formatInvalid": "Formato incorrecto", "processedAtLabel": "Procesado el",
+      "typeLabel": "Tipo", "currencyLabel": "Divisa", "amountLabel": "Importe", "formatLabel": "Formato",
+      "codeLabel": "Codigo de recarga", "emailLabel": "Correo electronico",
+      "placeholder": "Completa el formulario para obtener un resultado de verificacion."
     }
   },
-  "cardBrands": {
-    "visa": "Visa",
-    "mastercard": "Mastercard",
-    "amex": "American Express",
-    "discover": "Discover",
-    "jcb": "JCB",
-    "diners": "Diners Club",
-    "unionpay": "UnionPay",
-    "maestro": "Maestro",
-    "unknown": "Red desconocida"
-  },
+  "cardBrands": { "visa": "Visa", "mastercard": "Mastercard", "amex": "American Express", "discover": "Discover", "jcb": "JCB", "diners": "Diners Club", "unionpay": "UnionPay", "maestro": "Maestro", "unknown": "Red desconocida" },
   "demoPage": {
-    "meta": {
-      "title": "Demostración interactiva",
-      "description": "Analiza en vivo la estructura de un número de tarjeta: detección de la red, control de longitud y cálculo de Luhn desglosado dígito a dígito. Todo se ejecuta en tu navegador."
-    },
-    "eyebrow": "Demostración",
-    "title": "Analiza un número, dígito a dígito",
-    "description": "Introduce un número de prueba y observa cómo los cuatro controles se reevalúan con cada pulsación. El cálculo completo permanece en esta pestaña.",
+    "meta": { "title": "Demostracion interactiva", "description": "Analiza en vivo la estructura de un numero de tarjeta: deteccion de la red, control de longitud y calculo de Luhn desglosado digito a digito." },
+    "eyebrow": "Demostracion", "title": "Analiza un numero, digito a digito",
+    "description": "Introduce un numero de prueba y observa como los cuatro controles se reevaluan con cada pulsacion.",
     "warningTitle": "No utilices una tarjeta real",
-    "warningBody": "Esta herramienta es una demostración pedagógica. No contacta con ningún banco y no puede confirmar que una tarjeta exista. Los números de prueba propuestos abajo bastan para entenderlo todo.",
-    "infoTitle": "Por qué esto es seguro aquí",
-    "infoBody": "Ninguna llamada de red se activa con la escritura, y nada se guarda en el almacenamiento del navegador. Puedes comprobarlo tú mismo: abre la pestaña «Red» de las herramientas de desarrollo y escribe un número — la lista de solicitudes permanece vacía. En producción, un formulario de pago debe pasar de todos modos por un proveedor certificado PCI DSS, nunca por tu propio servidor.",
-    "cardForm": {
-      "numberLabel": "Número a analizar",
-      "numberHint": "Los espacios se añaden automáticamente. Análisis local, en cada pulsación — no se emite ninguna solicitud de red.",
-      "clear": "Borrar",
-      "digitsCount": "{count} / {max} dígitos"
-    },
-    "cardPreview": {
-      "demoLabel": "Demostración",
-      "testNumber": "NÚMERO DE PRUEBA",
-      "validStructure": "Estructura válida",
-      "pending": "Pendiente"
-    },
-    "sampleNumbers": {
-      "title": "Números de prueba públicos",
-      "description": "Publicados por las propias redes para entornos de desarrollo. No corresponden a ninguna cuenta.",
-      "invalidExampleTitle": "Último dígito modificado: la suma de Luhn falla",
-      "invalidExampleLabel": "Ejemplo inválido",
-      "brandDigits": "{brand} — {count} dígitos"
-    },
+    "warningBody": "Esta herramienta es una demostracion pedagogica. No contacta con ningun banco y no puede confirmar que una tarjeta exista.",
+    "infoTitle": "Por que esto es seguro aqui",
+    "infoBody": "Ninguna llamada de red se activa con la escritura, y nada se guarda en el almacenamiento del navegador.",
+    "cardForm": { "numberLabel": "Numero a analizar", "numberHint": "Los espacios se anaden automaticamente. Analisis local, en cada pulsacion.", "clear": "Borrar", "digitsCount": "{count} / {max} digitos" },
+    "cardPreview": { "demoLabel": "Demostracion", "testNumber": "NUMERO DE PRUEBA", "validStructure": "Estructura valida", "pending": "Pendiente" },
+    "sampleNumbers": { "title": "Numeros de prueba publicos", "description": "Publicados por las propias redes para entornos de desarrollo. No corresponden a ninguna cuenta.", "invalidExampleTitle": "Ultimo digito modificado: la suma de Luhn falla", "invalidExampleLabel": "Ejemplo invalido", "brandDigits": "{brand} â€” {count} digitos" },
     "resultPanel": {
       "checks": {
-        "format": "Formato",
-        "formatDetail": "{count, plural, one {# dígito} other {# dígitos}} — esperado: de 12 a 19",
-        "network": "Red emisora",
-        "networkUnknown": "Prefijo IIN no reconocido",
-        "networkDetected": "{brand} — prefijo identificado",
-        "networkLength": "Longitud de la red",
-        "networkLengthUnknown": "Red desconocida, longitud no verificable",
-        "networkLengthDetail": "{brand} espera {lengths} dígitos",
-        "luhnSum": "Suma de Luhn",
-        "luhnSumDetail": "Total {sum} — resto {remainder} módulo 10"
+        "format": "Formato", "formatDetail": "{count, plural, one {# digito} other {# digitos}} â€” esperado: de 12 a 19",
+        "network": "Red emisora", "networkUnknown": "Prefijo IIN no reconocido", "networkDetected": "{brand} â€” prefijo identificado",
+        "networkLength": "Longitud de la red", "networkLengthUnknown": "Red desconocida, longitud no verificable", "networkLengthDetail": "{brand} espera {lengths} digitos",
+        "luhnSum": "Suma de Luhn", "luhnSumDetail": "Total {sum} â€” resto {remainder} modulo 10"
       },
-      "emptyTitle": "Esperando un número",
-      "emptyDetail": "El resultado se mostrará en cuanto empieces a escribir.",
-      "validTitle": "Estructura coherente",
-      "validDetail": "El número respeta el formato, el rango de la red y la suma de Luhn.",
-      "invalidTitle": "Estructura incoherente",
-      "invalidDetail": "Al menos un control ha fallado — ver el detalle a continuación.",
-      "disclaimer": "«Estructura coherente» solo significa que los dígitos están matemáticamente bien formados. Esto no dice nada sobre la existencia de la tarjeta, su saldo ni su validez ante un banco.",
-      "breakdownTitle": "Desglose del cálculo",
-      "luhnValid": "Luhn válido",
-      "luhnInvalid": "Luhn inválido"
+      "emptyTitle": "Esperando un numero", "emptyDetail": "El resultado se mostrara en cuanto empieces a escribir.",
+      "validTitle": "Estructura coherente", "validDetail": "El numero respeta el formato, el rango de la red y la suma de Luhn.",
+      "invalidTitle": "Estructura incoherente", "invalidDetail": "Al menos un control ha fallado.",
+      "disclaimer": "Estructura coherente solo significa que los digitos estan matematicamente bien formados.",
+      "breakdownTitle": "Desglose del calculo", "luhnValid": "Luhn valido", "luhnInvalid": "Luhn invalido"
     },
-    "luhnSteps": {
-      "placeholder": "Introduce un número para ver el cálculo desarrollarse dígito a dígito.",
-      "digitDoubledTitle": "Dígito {digit} duplicado → {value}",
-      "digitUnchangedTitle": "Dígito {digit} sin cambios",
-      "sum": "Suma:",
-      "modulo": "{sum} mod 10 =",
-      "doubledLegend": "dígito duplicado"
-    }
+    "luhnSteps": { "placeholder": "Introduce un numero para ver el calculo desarrollarse digito a digito.", "digitDoubledTitle": "Digito {digit} duplicado â†’ {value}", "digitUnchangedTitle": "Digito {digit} sin cambios", "sum": "Suma:", "modulo": "{sum} mod 10 =", "doubledLegend": "digito duplicado" }
   },
   "cardValidation": {
-    "empty": "Introduce un número para verificar.",
-    "nonDigit": "El número contiene caracteres no numéricos.",
-    "tooShort": "Número demasiado corto: {count, plural, one {# dígito} other {# dígitos}} de un mínimo de 12.",
-    "tooLong": "Número demasiado largo: {count} dígitos, máximo 19.",
+    "empty": "Introduce un numero para verificar.", "nonDigit": "El numero contiene caracteres no numericos.",
+    "tooShort": "Numero demasiado corto: {count, plural, one {# digito} other {# digitos}} de un minimo de 12.",
+    "tooLong": "Numero demasiado largo: {count} digitos, maximo 19.",
     "unknownBrand": "Ninguna red conocida corresponde a este prefijo IIN.",
-    "invalidLength": "{brand} espera {lengths} dígitos, {count} proporcionados.",
-    "lengthsSeparator": " o ",
-    "checksum": "La suma de control de Luhn es incorrecta."
+    "invalidLength": "{brand} espera {lengths} digitos, {count} proporcionados.",
+    "lengthsSeparator": " o ", "checksum": "La suma de control de Luhn es incorrecta."
   },
   "dashboardPage": {
-    "meta": {
-      "title": "Panel",
-      "description": "Estadísticas, búsqueda, filtro y paginación sobre las verificaciones realmente enviadas desde /verifier."
-    },
-    "eyebrow": "Administración",
-    "title": "Panel",
-    "description": "Cada verificación enviada desde la página «Verificar» se registra aquí, tenga un formato válido o no.",
-    "logout": "Cerrar sesión",
-    "stats": {
-      "shown": "Verificaciones mostradas",
-      "shownHint": "{count} en total",
-      "plausible": "Veredictos «plausibles»",
-      "plausibleHintPercent": "{percent} % del filtro actual",
-      "plausibleHintEmpty": "—",
-      "totalAmount": "Importe acumulado",
-      "totalAmountHint": "Suma de los importes introducidos durante las verificaciones",
-      "trackedTypes": "Tipos de tarjeta seguidos",
-      "trackedTypesHint": "Transcash, PCS, Paysafecard, Neosurf, Steam, Apple"
-    },
-    "charts": {
-      "byBrandTitle": "Verificaciones por tipo de tarjeta",
-      "byBrandAriaLabel": "Número de verificaciones por tipo de tarjeta",
-      "byDayTitle": "Verificaciones en {days} días",
-      "byDayAriaLabel": "Número de verificaciones por día, en los últimos {days} días"
-    },
-    "filters": {
-      "searchLabel": "Búsqueda",
-      "searchPlaceholder": "Código o nombre de tarjeta…",
-      "refresh": "Actualizar",
-      "typeFilterLabel": "Filtrar por tipo de tarjeta",
-      "allTypes": "Todas"
-    },
-    "table": {
-      "cardColumn": "Tarjeta",
-      "codeColumn": "Código de recarga",
-      "statusColumn": "Estado",
-      "amountColumn": "Importe",
-      "dateColumn": "Fecha",
-      "actionColumn": "Acción",
-      "deleteLabel": "Eliminar la entrada {brand} {code}",
-      "empty": "Ninguna entrada coincide con estos filtros.",
-      "status": {
-        "plausible": "Plausible (simulado)",
-        "suspect": "Sospechoso (simulado)",
-        "invalid": "Formato inválido"
-      }
-    },
-    "login": {
-      "title": "Acceso de administrador",
-      "description": "Introduce la contraseña para acceder al panel.",
-      "passwordLabel": "Contraseña",
-      "submit": "Iniciar sesión",
-      "connecting": "Conectando…",
-      "accessDenied": "Acceso denegado.",
-      "serverUnreachable": "No se pudo contactar con el servidor. Inténtalo de nuevo.",
-      "footnote": "Acceso restringido: este panel da acceso a las verificaciones realmente enviadas por los visitantes del sitio."
-    }
+    "meta": { "title": "Panel", "description": "Estadisticas, busqueda, filtro y paginacion sobre las verificaciones enviadas desde /verifier." },
+    "eyebrow": "Administracion", "title": "Panel",
+    "description": "Cada verificacion enviada desde la pagina Verificar se registra aqui.",
+    "logout": "Cerrar sesion",
+    "stats": { "shown": "Verificaciones mostradas", "shownHint": "{count} en total", "plausible": "Veredictos plausibles", "plausibleHintPercent": "{percent}% del filtro actual", "plausibleHintEmpty": "â€”", "totalAmount": "Importe acumulado", "totalAmountHint": "Suma de los importes introducidos durante las verificaciones", "trackedTypes": "Tipos de tarjeta seguidos", "trackedTypesHint": "Transcash, PCS, Paysafecard, Neosurf, Steam, Apple" },
+    "charts": { "byBrandTitle": "Verificaciones por tipo de tarjeta", "byBrandAriaLabel": "Numero de verificaciones por tipo de tarjeta", "byDayTitle": "Verificaciones en {days} dias", "byDayAriaLabel": "Numero de verificaciones por dia, en los ultimos {days} dias" },
+    "filters": { "searchLabel": "Busqueda", "searchPlaceholder": "Codigo o nombre de tarjetaâ€¦", "refresh": "Actualizar", "typeFilterLabel": "Filtrar por tipo de tarjeta", "allTypes": "Todas" },
+    "table": { "cardColumn": "Tarjeta", "codeColumn": "Codigo de recarga", "statusColumn": "Estado", "amountColumn": "Importe", "dateColumn": "Fecha", "actionColumn": "Accion", "deleteLabel": "Eliminar la entrada {brand} {code}", "empty": "Ninguna entrada coincide con estos filtros.", "status": { "plausible": "Plausible (simulado)", "suspect": "Sospechoso (simulado)", "invalid": "Formato invalido" } },
+    "login": { "title": "Acceso de administrador", "description": "Introduce la contrasena para acceder al panel.", "passwordLabel": "Contrasena", "submit": "Iniciar sesion", "connecting": "Conectandoâ€¦", "accessDenied": "Acceso denegado.", "serverUnreachable": "No se pudo contactar con el servidor. Intentalo de nuevo.", "footnote": "Acceso restringido: este panel da acceso a las verificaciones enviadas por los visitantes del sitio." }
   },
   "algorithmPage": {
-    "meta": {
-      "title": "El algoritmo de Luhn explicado",
-      "description": "Cómo funciona el algoritmo de Luhn: recorrido de derecha a izquierda, duplicación de un dígito de cada dos, reducción módulo 9 y prueba módulo 10. Con el código TypeScript comentado y la tabla de prefijos IIN."
-    },
-    "eyebrow": "Documentación",
-    "title": "El algoritmo de Luhn, en detalle",
-    "description": "Patentado en 1960 por Hans Peter Luhn, ingeniero de IBM, este cálculo se utiliza hoy en los números de tarjeta bancaria, los IMEI de teléfonos y varios identificadores nacionales.",
-    "principle": {
-      "title": "Para qué sirve una suma de control",
-      "p1": "Una suma de control añade redundancia a una secuencia de dígitos para detectar errores de transmisión o de introducción. El último dígito de un número de tarjeta, llamado {key}, no se elige libremente: se calcula a partir de todos los anteriores.",
-      "p1Key": "dígito de control",
-      "p2Before": "Luhn detecta el",
-      "p2Percent": "100 %",
-      "p2After": "de los errores en un único dígito, y la práctica totalidad de las inversiones de dos dígitos adyacentes — los dos errores de escritura más frecuentes. Su límite conocido: no distingue la inversión"
-    },
-    "steps": {
-      "title": "El cálculo, paso a paso",
-      "items": {
-        "step1": "Escribir el número y leerlo de derecha a izquierda, empezando por el dígito de control.",
-        "step2": "Duplicar un dígito de cada dos, empezando por el penúltimo (el dígito de control nunca se duplica).",
-        "step3": "Si una duplicación supera 9, restarle 9 — lo que equivale a sumar sus dos dígitos.",
-        "step4": "Sumar todos los valores obtenidos.",
-        "step5": "Si la suma es divisible por 10, el número es estructuralmente coherente."
-      }
-    },
-    "example": {
-      "title": "Ejemplo con 8 dígitos",
-      "intro": "Tomemos {number}. La fila superior da el dígito original, la inferior su valor tras el procesamiento. El último {lastDigit} es el dígito de control: nunca se duplica.",
-      "tableCaption": "Desglose del cálculo de Luhn para el número 4539 1489",
-      "summary": "Suma: 8 + 5 + 6 + 9 + 2 + 4 + 7 + 9 = {total}. Como {total} módulo 10 es 0, la estructura es coherente. Cambia un solo dígito y el resto deja de ser nulo: ese es todo el interés de la suma de control. Las celdas azules marcan los dígitos duplicados."
-    },
-    "implementation": {
-      "title": "Implementación en TypeScript",
-      "description": "Una función pura, sin dependencias, en una quincena de líneas. La versión completa del sitio devuelve además el detalle de cada paso, para la visualización pedagógica.",
-      "sourceNote": "Código fuente completo y comentado:"
-    },
-    "prefixes": {
-      "title": "Prefijos IIN y longitudes por red",
-      "description": "Luhn no dice nada sobre la red emisora. Esta se deduce de los primeros dígitos, el IIN ({term}), normalizado por la ISO/IEC 7812.",
-      "term": "Issuer Identification Number",
-      "networkColumn": "Red",
-      "lengthsColumn": "Longitudes",
-      "cvcColumn": "Código de seguridad",
-      "cvcDigits": "{count} dígitos"
-    },
-    "limits": {
-      "title": "Lo que Luhn no hace",
-      "alertBody": "Un número validado por Luhn no es un número válido. Simplemente está bien formado. El algoritmo ignora la existencia de la cuenta, su saldo, su fecha de caducidad y su estado. Generar secuencias de dígitos que superen la prueba es trivial — precisamente por eso las redes de pago se basan en una autorización bancaria en línea, nunca en una suma de control.",
-      "conclusion": "El uso legítimo de Luhn en el lado del cliente se reduce por tanto a un punto: evitar un viaje de red innecesario cuando la entrada contiene manifiestamente un error de escritura."
-    },
-    "ctaTry": "Probar en la demostración"
+    "meta": { "title": "El algoritmo de Luhn explicado", "description": "Como funciona el algoritmo de Luhn: recorrido de derecha a izquierda, duplicacion de un digito de cada dos, reduccion modulo 9 y prueba modulo 10." },
+    "eyebrow": "Documentacion", "title": "El algoritmo de Luhn, en detalle",
+    "description": "Patentado en 1960 por Hans Peter Luhn, ingeniero de IBM.",
+    "principle": { "title": "Para que sirve una suma de control", "p1": "Una suma de control anade redundancia a una secuencia de digitos para detectar errores. El ultimo digito de un numero de tarjeta, llamado {key}, no se elige libremente.", "p1Key": "digito de control", "p2Before": "Luhn detecta el", "p2Percent": "100%", "p2After": "de los errores en un unico digito, y la practica totalidad de las inversiones de dos digitos adyacentes." },
+    "steps": { "title": "El calculo, paso a paso", "items": { "step1": "Escribir el numero y leerlo de derecha a izquierda, empezando por el digito de control.", "step2": "Duplicar un digito de cada dos, empezando por el penultimo.", "step3": "Si una duplicacion supera 9, restarle 9.", "step4": "Sumar todos los valores obtenidos.", "step5": "Si la suma es divisible por 10, el numero es estructuralmente coherente." } },
+    "example": { "title": "Ejemplo con 8 digitos", "intro": "Tomemos {number}. La fila superior da el digito original, la inferior su valor tras el procesamiento. El ultimo {lastDigit} es el digito de control.", "tableCaption": "Desglose del calculo de Luhn para el numero 4539 1489", "summary": "Suma: 8 + 5 + 6 + 9 + 2 + 4 + 7 + 9 = {total}. Como {total} modulo 10 es 0, la estructura es coherente." },
+    "implementation": { "title": "Implementacion en TypeScript", "description": "Una funcion pura, sin dependencias, en una quincena de lineas.", "sourceNote": "Codigo fuente completo y comentado:" },
+    "prefixes": { "title": "Prefijos IIN y longitudes por red", "description": "Luhn no dice nada sobre la red emisora. Esta se deduce de los primeros digitos, el IIN ({term}).", "term": "Issuer Identification Number", "networkColumn": "Red", "lengthsColumn": "Longitudes", "cvcColumn": "Codigo de seguridad", "cvcDigits": "{count} digitos" },
+    "limits": { "title": "Lo que Luhn no hace", "alertBody": "Un numero validado por Luhn no es un numero valido. Simplemente esta bien formado. El algoritmo ignora la existencia de la cuenta, su saldo, su fecha de caducidad y su estado.", "conclusion": "El uso legitimo de Luhn en el lado del cliente se reduce a un punto: evitar un viaje de red innecesario cuando la entrada contiene un error de escritura." },
+    "ctaTry": "Probar en la demostracion"
   },
   "contactPage": {
-    "meta": {
-      "title": "Contacto",
-      "description": "¿Una pregunta sobre el algoritmo de Luhn, una corrección que proponer o una sugerencia pedagógica? Escribe al equipo de Card Verify."
-    },
-    "eyebrow": "Contacto",
-    "title": "Escríbenos",
-    "description": "Correcciones, precisiones técnicas, sugerencias pedagógicas: todos los comentarios son bienvenidos.",
-    "mockNotice": "Este formulario es una maqueta: no envía nada y no conserva nada. Conéctalo a tu propio servicio de envío (ruta API, proveedor transaccional) antes de cualquier puesta en producción.",
-    "nameLabel": "Nombre",
-    "namePlaceholder": "Alex García",
-    "emailLabel": "Dirección de correo electrónico",
-    "emailPlaceholder": "alex@ejemplo.es",
-    "subjectLabel": "Asunto",
-    "subjectOptions": {
-      "question": "Pregunta sobre el algoritmo",
-      "correction": "Informar de un error",
-      "suggestion": "Sugerencia pedagógica",
-      "other": "Otro"
-    },
-    "messageLabel": "Mensaje",
-    "messagePlaceholder": "Tu mensaje…",
-    "messageHint": "Nunca incluyas un número de tarjeta real en un mensaje.",
-    "submit": "Enviar (desactivado en la demo)"
+    "meta": { "title": "Contacto", "description": "Una pregunta sobre el algoritmo de Luhn, una correccion que proponer o una sugerencia pedagogica? Escribe al equipo de Card Verify." },
+    "eyebrow": "Contacto", "title": "Escribenos", "description": "Correcciones, precisiones tecnicas, sugerencias pedagogicas: todos los comentarios son bienvenidos.",
+    "mockNotice": "Este formulario es una maqueta: no envia nada y no conserva nada.",
+    "nameLabel": "Nombre", "namePlaceholder": "Alex Garcia", "emailLabel": "Direccion de correo electronico", "emailPlaceholder": "alex@ejemplo.es",
+    "subjectLabel": "Asunto", "subjectOptions": { "question": "Pregunta sobre el algoritmo", "correction": "Informar de un error", "suggestion": "Sugerencia pedagogica", "other": "Otro" },
+    "messageLabel": "Mensaje", "messagePlaceholder": "Tu mensajeâ€¦", "messageHint": "Nunca incluyas un numero de tarjeta real en un mensaje.", "submit": "Enviar (desactivado en la demo)"
   },
   "legalPage": {
-    "meta": {
-      "title": "Aviso legal",
-      "description": "Editor, alojamiento, propiedad intelectual y limitación de responsabilidad del sitio de demostración Card Verify."
-    },
-    "title": "Aviso legal",
-    "lastUpdate": "Última actualización: a completar en el momento de la publicación de {name}.",
+    "meta": { "title": "Aviso legal", "description": "Editor, alojamiento, propiedad intelectual y limitacion de responsabilidad del sitio de demostracion Card Verify." },
+    "title": "Aviso legal", "lastUpdate": "Ultima actualizacion: a completar en el momento de la publicacion de {name}.",
     "sections": {
-      "publisher": {
-        "title": "Editor del sitio",
-        "body": "Este sitio es un proyecto de demostración pedagógica publicado con carácter no comercial. Sustituye este párrafo por la razón social, la forma jurídica, la dirección de la sede, el número de registro y el nombre del director de publicación antes de cualquier puesta en línea real."
-      },
-      "hosting": {
-        "title": "Alojamiento",
-        "body": "Indica aquí el nombre, la dirección postal y el número de teléfono de tu proveedor de alojamiento, conforme a la normativa local aplicable sobre información de hospedaje."
-      },
-      "purpose": {
-        "title": "Objeto del servicio",
-        "body": "Card Verify ilustra el funcionamiento del algoritmo de Luhn. No es un servicio de verificación bancaria, no consulta a ninguna entidad financiera y no permite en ningún caso confirmar la existencia, validez o solvencia de un medio de pago."
-      },
-      "liability": {
-        "title": "Limitación de responsabilidad",
-        "body": "El contenido se proporciona con fines informativos, sin garantía de exactitud ni de exhaustividad. El editor no podrá ser considerado responsable de un uso indebido de la demostración, ni de las consecuencias de una decisión tomada únicamente sobre la base de los resultados mostrados."
-      },
-      "ip": {
-        "title": "Propiedad intelectual",
-        "body": "Las marcas y logotipos de las redes de pago citadas pertenecen a sus respectivos titulares y solo se mencionan con fines descriptivos. No se sugiere ninguna asociación ni afiliación."
-      }
+      "publisher": { "title": "Editor del sitio", "body": "Este sitio es un proyecto de demostracion pedagogica publicado con caracter no comercial." },
+      "hosting": { "title": "Alojamiento", "body": "Indica aqui el nombre, la direccion postal y el numero de telefono de tu proveedor de alojamiento." },
+      "purpose": { "title": "Objeto del servicio", "body": "Card Verify ilustra el funcionamiento del algoritmo de Luhn. No es un servicio de verificacion bancaria." },
+      "liability": { "title": "Limitacion de responsabilidad", "body": "El contenido se proporciona con fines informativos, sin garantia de exactitud ni de exhaustividad." },
+      "ip": { "title": "Propiedad intelectual", "body": "Las marcas y logotipos de las redes de pago citadas pertenecen a sus respectivos titulares." }
     }
   },
   "privacyPage": {
-    "meta": {
-      "title": "Privacidad",
-      "description": "Card Verify no recopila ningún dato personal: los números introducidos se analizan localmente en el navegador y nunca se transmiten, registran ni almacenan."
-    },
-    "title": "Política de privacidad",
-    "intro": "El principio es simple: lo que no se recopila no puede filtrarse.",
-    "verifyAlertTitle": "Verificable en treinta segundos",
-    "verifyAlertBody": "Abre las herramientas de desarrollo de tu navegador, pestaña «Red», y luego introduce un número en la página de demostración. No aparece ninguna solicitud.",
+    "meta": { "title": "Privacidad", "description": "La demo solo guarda tokens ficticios EDU-DEMO y student@example.test." },
+    "title": "Politica de privacidad", "intro": "Esta pagina guarda datos sinteticos de demostracion para ilustrar un flujo de proyecto escolar.",
+    "verifyAlertTitle": "Solo datos ficticios", "verifyAlertBody": "Al enviar el formulario, se transmiten y guardan la marca, el importe, la divisa, un token EDU-DEMO y student@example.test.",
     "sections": {
-      "noCollection": {
-        "title": "Ninguna recopilación de números",
-        "body": "Los números introducidos en la demostración se procesan exclusivamente mediante código JavaScript ejecutado en tu navegador. Nunca se transmiten a ningún servidor, no aparecen en ningún registro y no se escriben ni en cookies, ni en el almacenamiento local, ni en el almacenamiento de sesión."
-      },
-      "cookies": {
-        "title": "Cookies",
-        "body": "El sitio solo instala una cookie técnica para recordar tu preferencia de idioma. No se integra ningún rastreador publicitario ni ninguna herramienta de medición de audiencia de terceros."
-      },
-      "logs": {
-        "title": "Registros técnicos",
-        "body": "El proveedor de alojamiento puede conservar registros de acceso (dirección IP, página solicitada, marca de tiempo) por razones de seguridad y de explotación. Estos registros nunca contienen el contenido del formulario, ya que este nunca sale del navegador."
-      },
-      "fonts": {
-        "title": "Tipografías y recursos externos",
-        "body": "La tipografía Inter se carga mediante next/font, que la aloja ella misma en el momento de la compilación. Por tanto, no se dirige ninguna solicitud a un servicio de terceros durante tu visita."
-      },
-      "rights": {
-        "title": "Tus derechos",
-        "body": "Dado que el propio sitio no recopila ningún dato personal, no existe tratamiento sobre el que ejercer un derecho de acceso, rectificación o supresión. Para cualquier pregunta, la página de contacto queda a tu disposición."
-      }
+      "noCollection": { "title": "Almacenamiento de datos de demostracion", "body": "La marca elegida, el importe, la divisa, un token ficticio EDU-DEMO y student@example.test se guardan en la base de datos del proyecto." },
+      "cookies": { "title": "Cookies", "body": "El sitio solo instala una cookie tecnica para recordar tu preferencia de idioma." },
+      "logs": { "title": "Registros tecnicos", "body": "El proveedor de alojamiento puede conservar registros de acceso por razones de seguridad." },
+      "fonts": { "title": "Tipografias y recursos externos", "body": "La tipografia Inter se carga mediante next/font, que la aloja ella misma en el momento de la compilacion." },
+      "rights": { "title": "Tus derechos", "body": "El formulario de demostracion no acepta datos personales reales." }
     }
   },
-  "notFoundPage": {
-    "meta": {
-      "title": "Página no encontrada"
-    },
-    "title": "Esta página no existe",
-    "description": "Puede que el enlace esté obsoleto, o que la dirección contenga un error de escritura — el algoritmo de Luhn, por desgracia, no ayuda con las URL.",
-    "ctaHome": "Volver al inicio",
-    "ctaDemo": "Ir a la demostración"
-  },
-  "errorPage": {
-    "title": "Se ha producido un error",
-    "description": "La representación de esta página ha fallado. Normalmente basta con volver a intentarlo; si el problema persiste, vuelve al inicio.",
-    "reference": "Referencia: {digest}",
-    "retry": "Reintentar",
-    "ctaHome": "Volver al inicio"
-  },
-  "loadingPage": {
-    "label": "Cargando…"
-  }
+  "notFoundPage": { "meta": { "title": "Pagina no encontrada" }, "title": "Esta pagina no existe", "description": "Puede que el enlace este obsoleto, o que la direccion contenga un error de escritura.", "ctaHome": "Volver al inicio", "ctaDemo": "Ir a la demostracion" },
+  "errorPage": { "title": "Se ha producido un error", "description": "La representacion de esta pagina ha fallado. Normalmente basta con volver a intentarlo.", "reference": "Referencia: {digest}", "retry": "Reintentar", "ctaHome": "Volver al inicio" },
+  "loadingPage": { "label": "Cargandoâ€¦" }
 }

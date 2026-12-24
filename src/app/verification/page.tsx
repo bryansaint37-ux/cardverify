@@ -14,13 +14,13 @@ export async function generateMetadata(): Promise<Metadata> {
     title: t("meta.title"),
     description: t("meta.description"),
     path: "/verification",
-    keywords: ["démonstration Luhn", "vérificateur de numéro", "outil pédagogique"],
+    keywords: ["démonstration Luhn", "vérificateur de numéro",],
     locale: isLocale(locale) ? locale : undefined,
   });
 }
 
 export default async function VerificationPage() {
-  const t = await getTranslations("demoPage");
+  const t = await getTranslations("Page");
   const tCommon = await getTranslations("common");
   const tNav = await getTranslations("nav");
 

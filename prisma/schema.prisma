@@ -1,4 +1,5 @@
-// Base Postgres (Neon, via l'intégration Vercel) — enregistre les
+// SQLite local pour le développement
+// Enregistre les
 // vérifications réellement soumises depuis /verifier (route /api/verify),
 // visibles sur /dashboard.
 
@@ -7,9 +8,8 @@ generator client {
 }
 
 datasource db {
-  provider  = "postgresql"
-  url       = env("DATABASE_URL")
-  directUrl = env("DATABASE_URL_UNPOOLED")
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
 }
 
 model VerifiedSubmission {
