@@ -12,7 +12,7 @@ export const siteConfig = {
   locale: "fr_FR",
   lang: "fr",
   author: "Card Verify",
-  themeColor: "#0f172a",
+  themeColor: "#f5f7fa",
   keywords: [
     "algorithme de Luhn",
     "validation numéro de carte",

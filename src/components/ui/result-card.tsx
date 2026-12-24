@@ -40,11 +40,13 @@ export function ResultCard({
   title,
   description,
   className,
+  onAnimationComplete,
 }: {
   tone: Tone;
   title: string;
   description?: ReactNode;
   className?: string;
+  onAnimationComplete?: () => void;
 }) {
   const style = toneStyles[tone];
 
@@ -54,6 +56,7 @@ export function ResultCard({
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, y: -6, scale: 0.97 }}
       transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+      onAnimationComplete={onAnimationComplete}
       className={cn(
         "glass flex items-start gap-4 rounded-2xl border p-5",
         style.wrapper,

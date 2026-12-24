@@ -10,7 +10,7 @@ type ThemeContextValue = {
   toggleTheme: () => void;
 };
 
-const STORAGE_KEY = "card-verify-theme";
+const STORAGE_KEY = "card-verify-theme-v2";
 
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 
@@ -20,7 +20,7 @@ const ThemeContext = createContext<ThemeContextValue | null>(null);
  * (voir `THEME_NO_FLASH_SCRIPT`), puis on le garde synchronisé.
  */
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setTheme] = useState<Theme>("dark");
+  const [theme, setTheme] = useState<Theme>("light");
 
   useEffect(() => {
     const current = document.documentElement.getAttribute("data-theme");
@@ -66,10 +66,10 @@ export const THEME_NO_FLASH_SCRIPT = `
 (function () {
   try {
     var stored = window.localStorage.getItem("${STORAGE_KEY}");
-    var theme = stored === "light" || stored === "dark" ? stored : "dark";
+    var theme = stored === "light" || stored === "dark" ? stored : "light";
     document.documentElement.setAttribute("data-theme", theme);
   } catch (error) {
-    document.documentElement.setAttribute("data-theme", "dark");
+    document.documentElement.setAttribute("data-theme", "light");
   }
 })();
 `;
