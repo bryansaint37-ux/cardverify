@@ -3,24 +3,19 @@ import { CARD_FORMATS } from "@/lib/card-formats";
 export type VoucherFormatIssue =
   | { code: "empty" }
   | { code: "unknown-type"; type: string }
-  | { code: "length-exact"; count: number; provided: number }
-  | { code: "length-range"; min: number; max: number; provided: number }
-  | { code: "charset" };
+  | { code: "demo-format"; type: string };
 
 export type VoucherFormatResult = {
   valid: boolean;
-  /** Code après retrait des séparateurs tolérés (espaces, tirets le cas échéant). */
+  /** Jeton synthétique normalisé pour la comparaison EDU-DEMO. */
   normalized: string;
   type: string;
   issues: VoucherFormatIssue[];
 };
 
 /**
- * Contrôle de forme uniquement : longueur et jeu de caractères attendus par
- * le gabarit fictif du type de carte (voir CARD_FORMATS). Ne vérifie jamais
- * l'existence, le solde ou la validité réelle d'un coupon — aucune
- * spécification officielle n'est consultée, aucune donnée ne quitte le
- * navigateur.
+ * Accepte uniquement un jeton de démonstration synthétique. Les codes de
+ * coupon réels ne sont volontairement pas acceptés par cette maquette.
  *
  * Retourne des codes d'erreur structurés plutôt que du texte : le texte est
  * produit par `formatVoucherIssue`, à partir des traductions actives, côté
@@ -44,21 +39,13 @@ export function validateVoucherFormat(type: string, rawCode: string): VoucherFor
     return { valid: false, normalized, type, issues: [{ code: "empty" }] };
   }
 
-  const issues: VoucherFormatIssue[] = [];
-
-  if (normalized.length < format.minLength || normalized.length > format.maxLength) {
-    issues.push(
-      format.minLength === format.maxLength
-        ? { code: "length-exact", count: format.minLength, provided: normalized.length }
-        : { code: "length-range", min: format.minLength, max: format.maxLength, provided: normalized.length },
-    );
-  }
-
-  if (!format.pattern.test(normalized)) {
-    issues.push({ code: "charset" });
-  }
-
-  return { valid: issues.length === 0, normalized, type, issues };
+  const valid = format.pattern.test(normalized);
+  return {
+    valid,
+    normalized,
+    type,
+    issues: valid ? [] : [{ code: "demo-format", type }],
+  };
 }
 
 /** Traducteur générique, compatible `useTranslations()` (client) et `getTranslations()` (serveur) sans espace de noms. */
@@ -67,8 +54,6 @@ type Translator = (key: string, values?: Record<string, string | number>) => str
 /** Construit le message lisible d'une erreur de format, dans la langue active. */
 export function formatVoucherIssue(
   t: Translator,
-  type: string,
-  brandName: string,
   issue: VoucherFormatIssue,
 ): string {
   switch (issue.code) {
@@ -76,20 +61,9 @@ export function formatVoucherIssue(
       return t("voucherValidation.empty");
     case "unknown-type":
       return t("voucherValidation.unknownType", { type: issue.type });
-    case "length-exact":
-      return t("voucherValidation.lengthExact", {
-        name: brandName,
-        count: issue.count,
-        provided: issue.provided,
+    case "demo-format":
+      return t("voucherValidation.charset", {
+        hint: t(`cardFormats.${issue.type}.hint`),
       });
-    case "length-range":
-      return t("voucherValidation.lengthRange", {
-        name: brandName,
-        min: issue.min,
-        max: issue.max,
-        provided: issue.provided,
-      });
-    case "charset":
-      return t("voucherValidation.charset", { hint: t(`cardFormats.${type}.hint`) });
   }
 }

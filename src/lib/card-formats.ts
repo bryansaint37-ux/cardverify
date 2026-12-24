@@ -9,50 +9,87 @@ export type CardFormat = {
   normalize: (raw: string) => string;
 };
 
-const trimOnly = (raw: string) => raw.trim();
-const stripSpacesAndDashes = (raw: string) => raw.trim().replace(/[\s-]/g, "");
+/** Normalise en retirant espaces et tirets, puis met en majuscules. */
+const normalizeAlphaNum = (raw: string) => raw.trim().replace(/[\s-]/g, "").toUpperCase();
 
+/** Normalise en retirant espaces et tirets (chiffres uniquement). */
+const normalizeDigits = (raw: string) => raw.trim().replace(/[\s-]/g, "");
+
+/**
+ * Transcash — 14 chiffres (format fictif inspiré du format réel).
+ * Exemple : 12345678901234
+ */
 const transcash: CardFormat = {
-  minLength: 12,
-  maxLength: 12,
-  pattern: /^\d{12}$/,
-  normalize: trimOnly,
+  minLength: 14,
+  maxLength: 14,
+  pattern: /^\d{14}$/,
+  normalize: normalizeDigits,
 };
 
+/**
+ * PCS — 16 chiffres (format fictif).
+ * Exemple : 1234567890123456
+ */
 const pcs: CardFormat = {
-  minLength: 10,
-  maxLength: 10,
-  pattern: /^[A-Z0-9]{10}$/i,
-  normalize: trimOnly,
+  minLength: 16,
+  maxLength: 16,
+  pattern: /^\d{16}$/,
+  normalize: normalizeDigits,
 };
 
+/**
+ * Paysafecard — 16 chiffres (format fictif).
+ * Exemple : 1234567890123456
+ */
 const paysafecard: CardFormat = {
   minLength: 16,
   maxLength: 16,
   pattern: /^\d{16}$/,
-  // Seule marque dont le gabarit fictif tolère des tirets à la saisie.
-  normalize: stripSpacesAndDashes,
+  normalize: normalizeDigits,
 };
 
+/**
+ * Neosurf — 10 caractères alphanumériques (format fictif).
+ * Exemple : AB12CD34EF
+ */
 const neosurf: CardFormat = {
   minLength: 10,
   maxLength: 10,
-  pattern: /^[A-Z0-9]{10}$/i,
-  normalize: trimOnly,
+  pattern: /^[A-Z0-9]{10}$/,
+  normalize: normalizeAlphaNum,
 };
 
+/**
+ * Steam — 15 caractères alphanumériques en 3 groupes de 5 (format fictif).
+ * Exemple : ABCDE-12345-FGHIJ
+ */
 const steam: CardFormat = {
   minLength: 15,
-  maxLength: 29,
-  pattern: /^[A-Z0-9-]{15,29}$/i,
-  normalize: trimOnly,
+  maxLength: 15,
+  pattern: /^[A-Z0-9]{15}$/,
+  normalize: normalizeAlphaNum,
 };
 
+/**
+ * Apple Gift Card — 16 caractères alphanumériques (format fictif).
+ * Exemple : ABCD1234EFGH5678
+ */
 const apple: CardFormat = {
   minLength: 16,
   maxLength: 16,
-  pattern: /^[A-Z0-9]{16}$/i,
-  normalize: trimOnly,
+  pattern: /^[A-Z0-9]{16}$/,
+  normalize: normalizeAlphaNum,
+};
+
+/**
+ * Amazon Gift Card — 14 caractères alphanumériques (format fictif).
+ * Exemple : ABCD-1234-EFGH-56
+ */
+const amazon: CardFormat = {
+  minLength: 14,
+  maxLength: 14,
+  pattern: /^[A-Z0-9]{14}$/,
+  normalize: normalizeAlphaNum,
 };
 
 /**
@@ -69,6 +106,7 @@ export const CARD_FORMATS: Record<string, CardFormat> = {
   neosurf,
   steam,
   apple,
+  amazon,
 };
 
 /** Repli utilisé si un identifiant de type inconnu est rencontré. */

@@ -1,6 +1,6 @@
 -- CreateTable
 CREATE TABLE "VerifiedSubmission" (
-    "id" TEXT NOT NULL,
+    "id" TEXT NOT NULL PRIMARY KEY,
     "type" TEXT NOT NULL,
     "amount" INTEGER NOT NULL,
     "reference" TEXT NOT NULL,
@@ -9,9 +9,7 @@ CREATE TABLE "VerifiedSubmission" (
     "email" TEXT,
     "formatValid" BOOLEAN NOT NULL DEFAULT true,
     "verdict" TEXT,
-    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
-
-    CONSTRAINT "VerifiedSubmission_pkey" PRIMARY KEY ("id")
+    "createdAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
 -- CreateIndex

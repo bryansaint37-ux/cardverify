@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
-import { redirect } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
+import { VoucherBrandsGrid } from "@/components/marketing/voucher-brands-grid";
+import { VoucherHero } from "@/components/marketing/voucher-hero";
+import { VoucherPresentation } from "@/components/marketing/voucher-presentation";
 import { isLocale } from "@/i18n/locales";
 import { buildMetadata } from "@/lib/seo";
 
@@ -17,5 +19,11 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default function HomePage() {
-  redirect("/verifier");
+  return (
+    <>
+      <VoucherHero />
+      <VoucherBrandsGrid />
+      <VoucherPresentation />
+    </>
+  );
 }
