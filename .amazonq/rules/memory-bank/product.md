@@ -10,7 +10,7 @@ The project has evolved beyond its original Luhn demo to include a full **gift c
 - Gift card / voucher code verification (7 brands: Neosurf, Paysafecard, PCS, Steam, Transcash, etc.)
 - Multi-language UI (7 locales: fr, en, de, es, it, nl, pt) via next-intl, cookie-based, no URL prefix
 - Card brand detection from IIN prefix
-- Admin dashboard (password-protected) with SQLite-backed verification records (fictitious data only)
+- Admin dashboard (password-protected) with PostgreSQL-backed verification records
 - Full SEO: per-page metadata, sitemap.xml, robots.txt, JSON-LD structured data, OG image
 - PWA manifest
 

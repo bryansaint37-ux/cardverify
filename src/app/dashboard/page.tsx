@@ -29,20 +29,24 @@ function brandLabel(type: string): string {
 }
 
 async function getRecords(): Promise<VerificationRecord[]> {
-  const rows = await prisma.verifiedSubmission.findMany({
-    orderBy: { createdAt: "desc" },
-  });
+  try {
+    const rows = await prisma.verifiedSubmission.findMany({
+      orderBy: { createdAt: "desc" },
+    });
 
-  return rows.map((row) => ({
-    id: row.id,
-    type: row.type,
-    brandLabel: brandLabel(row.type),
-    code: row.rechargeCode ?? "",
-    status: !row.formatValid ? "invalid" : row.verdict === "plausible" ? "plausible" : "suspect",
-    amount: row.amount,
-    currency: row.currency ?? "EUR",
-    createdAt: row.createdAt.toISOString(),
-  }));
+    return rows.map((row) => ({
+      id: row.id,
+      type: row.type,
+      brandLabel: brandLabel(row.type),
+      code: row.rechargeCode ?? "",
+      status: !row.formatValid ? "invalid" : row.verdict === "plausible" ? "plausible" : "suspect",
+      amount: row.amount,
+      currency: row.currency ?? "EUR",
+      createdAt: row.createdAt.toISOString(),
+    }));
+  } catch {
+    return [];
+  }
 }
 
 export default async function DashboardPage() {

@@ -27,7 +27,7 @@ Le site est servi sur http://localhost:3000.
 | `npm run start`     | Sert le build de production                       |
 | `npm run lint`      | ESLint (config `next/core-web-vitals`)            |
 | `npm run typecheck` | Vérification TypeScript sans émission             |
-| `npm run db:migrate`| Applique les migrations Prisma (SQLite)           |
+| `npm run db:migrate`| Applique les migrations Prisma (PostgreSQL)       |
 | `npm run db:seed`   | Régénère le jeu de données fictif de `/admin`     |
 | `npm run db:reset`  | Réinitialise la base puis la reseed               |
 
@@ -150,13 +150,11 @@ dans un autre projet.
 ## Panneau /admin
 
 Page protégée par mot de passe (`ADMIN_PASSWORD`, `Le-king` par défaut) qui
-affiche, recherche, filtre par type et supprime des enregistrements SQLite
-(Prisma). **Ces enregistrements sont entièrement fictifs**, générés une fois
-par [prisma/seed.mjs](prisma/seed.mjs) — le formulaire public
-[/verifier](src/app/verifier/page.tsx) et la route
-[/api/verify](src/app/api/verify/route.ts) n'écrivent jamais dans cette base,
-volontairement : aucune saisie d'un visiteur n'y transite. Route exclue du
-`robots.txt` et non indexée.
+affiche, recherche, filtre et supprime les vérifications enregistrées dans
+PostgreSQL via Prisma. Le formulaire public
+[/verifier](src/app/verifier/page.tsx) enregistre les soumissions via la route
+[/api/verify](src/app/api/verify/route.ts). L'accès au tableau de bord est
+réservé à l'administrateur ; la route est exclue du `robots.txt` et non indexée.
 
 ## Avant une mise en production
 
