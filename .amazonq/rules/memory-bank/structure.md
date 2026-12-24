@@ -4,7 +4,7 @@
 ```
 cardverify/
 ├── src/                    # All application source code
-├── prisma/                 # Prisma schema + SQLite migrations + dev.db
+├── prisma/                 # Prisma schema + PostgreSQL migrations
 ├── messages/               # i18n translation files (fr, en, de, es, it, nl, pt)
 ├── public/logos/           # Brand logo images (jpg)
 ├── next.config.ts          # Next.js config + next-intl plugin + security headers

@@ -11,7 +11,7 @@
 | Animation | framer-motion | ^13.0.0 |
 | Icons | lucide-react | ^1.30.0 |
 | ORM | Prisma | ^6.19.3 |
-| Database | SQLite (via Prisma) | — |
+| Database | PostgreSQL (via Prisma / Neon) | — |
 | Runtime | Node.js | >=20.9.0 |
 
 ## Build & Tooling
@@ -39,7 +39,8 @@ npm run typecheck    # tsc --noEmit (no emit)
 | `NEXT_PUBLIC_SITE_URL` | — | Canonical URL for SEO/metadata |
 | `ADMIN_PASSWORD` | `Le-king` | Admin panel password (change in production) |
 | `ADMIN_SESSION_SECRET` | — | Session signing secret (change in production) |
-| `DATABASE_URL` | `file:./dev.db` | Prisma SQLite path |
+| `DATABASE_URL` | — | PostgreSQL connection URL |
+| `DATABASE_URL_UNPOOLED` | — | Direct PostgreSQL connection URL for Prisma migrations |
 
 ## Key Configuration Details
 
@@ -62,9 +63,9 @@ npm run typecheck    # tsc --noEmit (no emit)
 - Module: `ESNext`, `moduleResolution: bundler`
 
 ### Prisma Schema
-- Provider: `sqlite`
-- Database: `file:./dev.db`
-- Single model: `VerificationRecord` (fictitious data for admin panel)
+- Provider: `postgresql`
+- Database: Neon PostgreSQL
+- Single model: `VerifiedSubmission` (verification records for admin panel)
 
 ## i18n Architecture
 - 7 supported locales: `fr`, `en`, `de`, `es`, `it`, `nl`, `pt`
