@@ -68,6 +68,8 @@ export function VoucherCheckDemo() {
   const [showValidationErrors, setShowValidationErrors] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const timeoutsRef = useRef<number[]>([]);
+  const verdictRef = useRef<HTMLDivElement>(null);
+  const scrolledAttemptRef = useRef<number | null>(null);
 
   const loadingPhases = [
     t("verifyPage.loadingPhases.preparing"),
@@ -82,6 +84,13 @@ export function VoucherCheckDemo() {
       minimumFractionDigits: 2,
       maximumFractionDigits: 2,
     }).format(value);
+  }
+
+  function scrollToVerdict() {
+    if (status !== "done" || !result || scrolledAttemptRef.current === attempt) return;
+
+    scrolledAttemptRef.current = attempt;
+    verdictRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   const selectedBrand =
@@ -457,10 +466,17 @@ export function VoucherCheckDemo() {
                       }).format(ticketResult.processedAt);
 
                       return (
-                        <div key={ticketResult.ticketNumber} className="space-y-3">
+                        <div
+                          key={ticketResult.ticketNumber}
+                          ref={ticketResult.ticketNumber === 1 ? verdictRef : undefined}
+                          className="space-y-3 scroll-mt-24"
+                        >
                           <ResultCard
                             tone={verdictTone}
                             title={`${t("verifyPage.ticketLabel", { number: ticketResult.ticketNumber })} — ${verdictLabel}`}
+                            onAnimationComplete={
+                              ticketResult.ticketNumber === 1 ? scrollToVerdict : undefined
+                            }
                             description={
                               <div className="space-y-2">
                                 <p className="text-3xl font-semibold text-ink-1">

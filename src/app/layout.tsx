@@ -67,7 +67,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export const viewport: Viewport = {
   themeColor: siteConfig.themeColor,
-  colorScheme: "dark light",
+  colorScheme: "light dark",
   width: "device-width",
   initialScale: 1,
 };
@@ -80,10 +80,9 @@ export default async function RootLayout({
   const t = await getTranslations("common");
 
   return (
-    <html lang={locale} className={inter.variable} suppressHydrationWarning>
+    <html lang={locale} data-theme="light" className={inter.variable} suppressHydrationWarning>
       <body className="min-h-dvh bg-app font-sans antialiased">
-        {/* Pose data-theme avant l'hydratation pour éviter un flash du
-            mauvais thème — voir components/theme/theme-provider.tsx. */}
+        {/* Restaure le thème mémorisé avant l'hydratation ; le thème initial est clair. */}
         <script dangerouslySetInnerHTML={{ __html: THEME_NO_FLASH_SCRIPT }} />
 
         {/* Données structurées du site, lues par les moteurs de recherche. */}
